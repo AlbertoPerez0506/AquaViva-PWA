@@ -3,6 +3,8 @@ import { createGamesController } from './games.js';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const GAME_IDS = ['drop', 'pipes', 'river'];
+const allGamesComplete = () => GAME_IDS.every(id => state.completedGames.includes(id));
 const DEFAULT_STATE = {
   onboardingSeen: false,
   lessonViewed: false,
@@ -65,7 +67,7 @@ function toast(message, type = 'success') {
 }
 
 function setView(name) {
-  if (name === 'exam' && state.completedGames.length < 3) {
+  if (name === 'exam' && !allGamesComplete()) {
     toast('Completa los tres juegos para desbloquear el examen.', 'error');
     setView('games');
     return;
@@ -92,8 +94,42 @@ async function finishOnboarding() {
   toast('¡Bienvenido! Tu aventura comienza ahora.');
 }
 
+
+function renderGameTiles() {
+  const grid = $('#view-games .games-grid');
+  if (!grid) return;
+  const games = [
+    {
+      id: 'drop', number: 'JUEGO 01 · FÍSICA', title: 'Gota al vaso',
+      description: 'Corta la cuerda, activa mecanismos y usa la gravedad para rescatar cada gota.',
+      duration: '3–5 min', detail: '6 niveles',
+      art: '<span class="drop-art-rope"></span><span class="drop-art-gota">💧</span><span class="drop-art-cup">▱</span><span class="drop-art-spark">✦</span>'
+    },
+    {
+      id: 'pipes', number: 'JUEGO 02 · PUZLE', title: 'Plomería relámpago',
+      description: 'Gira tuberías, conecta la toma y consigue que el agua llegue hasta la ducha.',
+      duration: '4–6 min', detail: '6 redes',
+      art: '<span class="pipe-art-piece pipe-art-a"></span><span class="pipe-art-piece pipe-art-b"></span><span class="pipe-art-piece pipe-art-c"></span><span class="pipe-art-flow">≈</span>'
+    },
+    {
+      id: 'river', number: 'JUEGO 03 · ARCADE', title: 'Guardianes del río',
+      description: 'Pilota tu canoa, recoge residuos y esquiva obstáculos para proteger el humedal.',
+      duration: '1 min', detail: '12 residuos',
+      art: '<span class="river-art-wave wave-one"></span><span class="river-art-wave wave-two"></span><span class="river-art-boat">🛶</span><span class="river-art-trash">♻</span><span class="river-art-spark">✦</span>'
+    }
+  ];
+  grid.innerHTML = games.map(game => `
+    <article class="game-tile game-${game.id}">
+      <div class="game-tile-top"><span class="game-number">${game.number}</span><span class="game-complete-mark" id="mark-${game.id}">○</span></div>
+      <div class="game-art game-art-${game.id}">${game.art}</div>
+      <h2>${game.title}</h2><p>${game.description}</p>
+      <div class="game-tile-meta"><span><svg class="icon"><use href="#i-clock"/></svg> ${game.duration}</span><span>${game.detail}</span></div>
+      <button class="button button-light" data-game="${game.id}">Jugar ahora <svg class="icon"><use href="#i-arrow"/></svg></button>
+    </article>`).join('');
+}
+
 function renderProgress() {
-  const games = state.completedGames.length;
+  const games = GAME_IDS.filter(id => state.completedGames.includes(id)).length;
   const percent = Math.round(((state.lessonViewed ? 1 : 0) + games + (state.examAttempts.length ? 1 : 0)) / 5 * 100);
   const complete = percent;
   $('#progress-percent').textContent = `${complete}%`;
@@ -120,7 +156,7 @@ function renderProgress() {
   $('#unlock-dots').innerHTML = [0, 1, 2].map(index => `<i class="${index < games ? 'is-done' : ''}"></i>`).join('');
   $('#go-exam').disabled = !unlocked;
   $('#nav-game-dot').hidden = games === 3;
-  ['sort', 'cycle', 'detective'].forEach(id => {
+  GAME_IDS.forEach(id => {
     const complete = state.completedGames.includes(id);
     $(`#mark-${id}`).textContent = complete ? '✓' : '○';
     $(`[data-game="${id}"]`).closest('.game-tile')?.classList.toggle('is-complete', complete);
@@ -136,7 +172,7 @@ async function renderHistory() {
     list.innerHTML = '<div class="empty-state">Todavía no hay actividad. ¡Empieza con un reto!</div>';
     return;
   }
-  const icons = { lesson: '#i-book', sort: '#i-gamepad', cycle: '#i-droplet', detective: '#i-search', exam: '#i-trophy' };
+  const icons = { lesson: '#i-book', drop: '#i-droplet', pipes: '#i-settings', river: '#i-leaf', exam: '#i-trophy', sort: '#i-gamepad', cycle: '#i-droplet', detective: '#i-search' };
   list.innerHTML = entries.map(item => `
     <div class="history-item"><span class="history-icon"><svg class="icon"><use href="${icons[item.type] || '#i-sparkles'}"/></svg></span>
       <div class="history-copy"><b>${item.title}</b><small>${new Date(item.createdAt).toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' })}</small></div>
@@ -163,14 +199,13 @@ const gamesController = createGamesController({
       state.examAttempts.unshift({ ...result, createdAt: new Date().toISOString() });
       state.bestScore = Math.max(state.bestScore ?? 0, result.percentage);
       await registerActivity('exam', 'Evaluación final', { score: result.percentage, total: 100, passed: result.passed });
-      toast(result.passed ? '¡Evaluación aprobada!' : 'Tu resultado quedó guardado.');
       return;
     }
+    if (!GAME_IDS.includes(gameId)) throw new Error(`Identificador de juego desconocido: ${gameId}`);
     if (!state.completedGames.includes(gameId)) state.completedGames.push(gameId);
-    const names = { sort: '¿Cuida o desperdicia?', cycle: 'Arma el ciclo del agua', detective: 'Detective de fugas' };
+    const names = { drop: 'Gota al vaso', pipes: 'Plomería relámpago', river: 'Guardianes del río' };
     await registerActivity(gameId, names[gameId], { score: result.score, total: result.total });
     renderProgress();
-    toast(state.completedGames.length === 3 ? '¡Los tres juegos completos! El examen está disponible.' : '¡Desafío completado!');
   }
 });
 
@@ -267,6 +302,11 @@ async function init() {
     return structuredClone(DEFAULT_STATE);
   });
   state = { ...structuredClone(DEFAULT_STATE), ...state, settings: { ...DEFAULT_STATE.settings, ...(state.settings || {}) } };
+  // Las finalizaciones antiguas pertenecían a minijuegos que fueron sustituidos.
+  // No deben desbloquear el examen de los nuevos desafíos sin haberlos jugado.
+  state.completedGames = [...new Set((Array.isArray(state.completedGames) ? state.completedGames : []).filter(id => GAME_IDS.includes(id)))];
+  state.examAttempts = Array.isArray(state.examAttempts) ? state.examAttempts : [];
+  renderGameTiles();
   applyTheme();
   $('#sound-toggle').setAttribute('aria-pressed', String(Boolean(state.settings.sound)));
   renderProgress();
@@ -297,7 +337,7 @@ document.addEventListener('click', async event => {
     const actions = {
       'open-learn': () => setView('learn'),
       'open-games': () => setView('games'),
-      'open-exam': () => { if (state.completedGames.length === 3) gamesController.startExam(); else { setView('games'); toast('¡Un juego más y desbloqueas el examen!'); } },
+      'open-exam': () => { if (allGamesComplete()) gamesController.startExam(); else { setView('games'); toast('Completa los tres desafíos para desbloquear el examen.'); } },
       'open-progress': () => setView('progress'),
       'open-tip': openTipSheet
     };
@@ -323,7 +363,7 @@ $('#complete-lesson').addEventListener('click', async () => {
   await registerActivity('lesson', 'Módulo: El agua que nos conecta');
   toast('¡Lección marcada como vista!');
 });
-$('#go-exam').addEventListener('click', () => { if (state.completedGames.length === 3) gamesController.startExam(); });
+$('#go-exam').addEventListener('click', () => { if (allGamesComplete()) gamesController.startExam(); });
 $('#theme-toggle').addEventListener('click', async () => {
   state.settings.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   await persist(); applyTheme(); toast(`Tema ${state.settings.theme === 'dark' ? 'oscuro' : 'claro'} activado.`);

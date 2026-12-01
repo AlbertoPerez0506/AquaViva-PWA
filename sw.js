@@ -1,10 +1,11 @@
 /* AquaViva Service Worker · App shell cache with network fallback. */
-const CACHE_NAME = 'aquaviva-shell-v1.0.0';
+const CACHE_NAME = 'aquaviva-shell-v1.1.1';
 const APP_SHELL = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
   '/css/styles.css',
+  '/css/arcade.css',
   '/js/app.js',
   '/js/db.js',
   '/js/games.js',

@@ -340,3 +340,118 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
   body, .app-shell, .onboarding { min-height: 100dvh; }
 }
 .lesson-illustration { display: block; width: 100%; max-width: 430px; height: auto; margin: 14px auto; border-radius: 18px; }
+
+
+
+/* AQUAVIVA ARCADE — física, conexiones hidráulicas y acción. */
+.game-drop{background:#e0f3ed;border-color:#b7dfd2;color:#174f49}
+.game-pipes{background:#e1f0f5;border-color:#b9dce4;color:#1a5360}
+.game-river{background:#e9f1dd;border-color:#c9ddb0;color:#3e5a34}
+:root[data-theme="dark"] .game-drop{background:#203b35;border-color:#365e52;color:#e1f6ef}
+:root[data-theme="dark"] .game-pipes{background:#203a43;border-color:#3d6471;color:#e0f2f6}
+:root[data-theme="dark"] .game-river{background:#303e2d;border-color:#536847;color:#eef6e3}
+.game-art-drop,.game-art-pipes,.game-art-river{overflow:hidden;border-radius:18px}
+.game-art-drop{background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.68),transparent 60%)}
+.drop-art-rope{position:absolute;top:7px;left:49%;width:3px;height:65px;border-radius:5px;background:#6e968c;transform:rotate(-18deg);transform-origin:top}
+.drop-art-gota{position:absolute;top:42px;left:42%;font-size:39px;filter:drop-shadow(0 5px 3px rgba(8,90,82,.18));animation:arcade-drop-float 2.2s ease-in-out infinite}
+.drop-art-cup{position:absolute;right:23%;bottom:8px;color:#087f79;font-size:53px;transform:rotate(180deg)}
+.drop-art-spark{position:absolute;top:18px;right:26%;color:#d6a94c;font-size:21px}
+.game-art-pipes{background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.62),transparent 68%)}
+.pipe-art-piece{position:absolute;width:27px;height:54px;border:9px solid #178e89;border-radius:7px;background:transparent}
+.pipe-art-a{left:29%;top:22px;transform:rotate(90deg)}
+.pipe-art-b{left:47%;top:20px}
+.pipe-art-c{left:65%;top:24px;transform:rotate(-90deg)}
+.pipe-art-flow{position:absolute;top:7px;left:46%;color:#53bfc0;font:900 42px var(--font-display);transform:rotate(90deg);opacity:.8}
+.game-art-river{background:linear-gradient(160deg,rgba(255,255,255,.52),rgba(102,177,139,.16))}
+.river-art-wave{position:absolute;width:180px;height:42px;border:3px solid rgba(33,137,137,.35);border-color:rgba(33,137,137,.35) transparent transparent;border-radius:50%}
+.wave-one{top:20px;left:14%;transform:rotate(7deg)}
+.wave-two{top:57px;left:39%;transform:rotate(-9deg)}
+.river-art-boat{position:absolute;top:17px;left:42%;font-size:44px;transform:rotate(-7deg);filter:drop-shadow(0 5px 2px rgba(43,91,65,.18))}
+.river-art-trash{position:absolute;top:60px;right:26%;color:#5c943f;font-size:29px}
+.river-art-spark{position:absolute;top:12px;right:22%;color:#d7a640;font-size:20px}
+@keyframes arcade-drop-float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(7px) rotate(4deg)}}
+
+/* El modal único de juegos es el <dialog> nativo ya presente en el HTML. */
+.modal{width:min(calc(100% - 20px),620px);max-width:620px;max-height:min(90dvh,820px);padding:clamp(16px,3vw,24px);overscroll-behavior:contain}
+.modal[open]{animation:dialog-pop .18s cubic-bezier(.2,.8,.2,1) both}
+.modal::backdrop{background:rgba(8,33,32,.58);backdrop-filter:blur(7px)}
+@keyframes dialog-pop{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+#modal-content{min-width:0;max-height:calc(min(90dvh,820px) - 70px);overflow-y:auto;overscroll-behavior:contain;padding:0 2px 4px}
+.arcade-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:2px 0 10px}
+.arcade-heading h2{margin:3px 0 0;font:900 clamp(20px,4vw,25px)/1.1 var(--font-display);letter-spacing:-.035em}
+.arcade-score{flex:0 0 auto;padding:8px 11px;border:1px solid var(--line);border-radius:12px;background:var(--surface-soft);color:var(--teal);font:900 12px var(--font-display)}
+.arcade-instructions{margin:10px 0 12px!important;color:var(--ink-soft)!important;font-size:12px!important;line-height:1.5!important}
+.arcade-canvas{display:block;width:100%;height:auto;max-height:min(55dvh,550px);margin:0 auto;border:1px solid rgba(8,127,121,.12);border-radius:19px;background:#d8f0ec;object-fit:contain;touch-action:none;user-select:none;-webkit-user-select:none}
+.drop-canvas{max-width:440px}
+.arcade-controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px;margin-top:10px;color:var(--muted);font-size:10px;font-weight:800}
+.button-small{min-height:38px;padding:8px 12px;font-size:11px}
+.game-feedback{min-height:37px;padding:9px 11px;border:1px solid transparent;border-radius:12px;color:var(--ink-soft);font-size:11px;line-height:1.45;text-align:left}
+.game-feedback.is-info{border-color:#a8d7d0;background:#edf9f6;color:#17685f}
+.game-feedback.is-error{border-color:#edc1b9;background:#fff2ef;color:#98483e}
+.game-feedback.is-success{border-color:#b8dca7;background:#f0f8e9;color:#416f32}
+.game-feedback.is-checking{display:flex;align-items:center;gap:9px;border-color:var(--line);background:var(--surface-soft);color:var(--ink)}
+:root[data-theme="dark"] .game-feedback.is-info{border-color:#386c62;background:#1c3934;color:#bcece1}
+:root[data-theme="dark"] .game-feedback.is-error{border-color:#704744;background:#3a2928;color:#ffd1c9}
+:root[data-theme="dark"] .game-feedback.is-success{border-color:#4e7042;background:#263725;color:#d4efc7}
+.inline-spinner{display:inline-block;width:15px;height:15px;flex:0 0 15px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:inline-spin .7s linear infinite}
+@keyframes inline-spin{to{transform:rotate(360deg)}}
+.game-save-status{min-height:18px;color:var(--muted)!important;font-size:11px!important}
+.game-save-status.is-error{color:var(--danger)!important}
+.game-result-screen{display:grid;justify-items:center;gap:10px;padding:10px 4px 2px;text-align:center}
+.game-result-screen h2{max-width:450px;margin:0;font:900 clamp(23px,5vw,30px)/1.08 var(--font-display);letter-spacing:-.035em}
+.game-result-screen>p{max-width:440px;margin:0}
+.game-result-icon{display:grid;place-items:center;width:82px;height:82px;border-radius:27px;background:var(--surface-mint);font-size:42px}
+.level-dots{display:flex;gap:7px;margin:4px 0}
+.level-dots i{width:22px;height:6px;border-radius:30px;background:var(--line-strong)}
+.level-dots i.is-done{background:var(--aqua)}
+
+/* Puzle de tuberías: cinco por cinco, giros táctiles y recorrido visible. */
+.pipe-legend{display:flex;flex-wrap:wrap;gap:10px 15px;margin:8px 0 12px;color:var(--muted);font-size:9px;font-weight:800}
+.pipe-legend span{display:inline-flex;align-items:center;gap:5px}
+.pipe-dot{width:9px;height:9px;border-radius:50%;background:var(--teal)}
+.source-dot{background:#e1a33d}.target-dot{background:#8cbf5b}.wet-dot{background:#32b8a5}
+.pipe-board-wrap{display:grid;place-items:center;padding:11px;border:1px solid var(--line);border-radius:20px;background:var(--surface-soft)}
+.pipe-grid{display:grid;grid-template-columns:repeat(var(--grid-size),minmax(0,1fr));gap:clamp(4px,1.4vw,8px);width:min(100%,390px)}
+.pipe-cell{position:relative;display:grid;place-items:center;min-width:0;aspect-ratio:1;padding:3px;border:1.5px solid var(--line-strong);border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer;touch-action:manipulation;transition:border-color .16s ease,background .16s ease,transform .16s ease}
+.pipe-cell svg{display:block;width:100%;height:100%;overflow:visible}
+.pipe-cell:active{transform:scale(.94)}
+.pipe-cell.is-wet{border-color:#35a99c;background:#d5f5ed}
+.pipe-cell.is-hint{outline:3px solid var(--sun);outline-offset:1px;animation:pipe-hint .8s ease-in-out 2}
+.pipe-cell.is-source{border-color:#d4a34d}.pipe-cell.is-target{border-color:#83b65b}
+.pipe-cell.pipe-empty{border-style:dashed;background:rgba(255,255,255,.22);cursor:default}
+:root[data-theme="dark"] .pipe-cell{background:#233c3a;border-color:#43635e}
+:root[data-theme="dark"] .pipe-cell.is-wet{background:#1b504a;border-color:#4bc9b2}
+:root[data-theme="dark"] .pipe-cell.pipe-empty{background:rgba(255,255,255,.025)}
+.pipe-terminal{position:absolute;z-index:2;top:2px;left:2px;padding:2px 4px;border-radius:5px;background:#f1c36d;color:#523d19;font:900 7px var(--font-display)}
+.is-target .pipe-terminal{background:#b8df8e;color:#315425}
+.pipe-actions{display:flex;justify-content:space-between;gap:9px;margin-top:12px}
+.pipe-actions .button{flex:1}
+@keyframes pipe-hint{50%{transform:scale(1.05)}}
+
+/* Arcade del río: canoa táctil y HUD compacto. */
+.river-intro-art{position:relative;display:grid;place-items:center;height:130px;margin:2px 0 12px;overflow:hidden;border-radius:20px;background:linear-gradient(145deg,#d9f2e8,#a9dcd2)}
+.river-intro-art>span{z-index:1;font-size:76px;filter:drop-shadow(0 8px 4px rgba(23,93,79,.18));transform:rotate(-7deg)}
+.river-intro-art i,.river-intro-art b{position:absolute;color:#d4a74c;font-size:27px}
+.river-intro-art i{top:18px;right:21%}.river-intro-art b{bottom:18px;left:20%}
+.river-objectives{display:grid;gap:7px;margin:12px 0;padding:12px;border-radius:14px;background:var(--surface-soft);color:var(--ink-soft);font-size:11px}
+.river-hud{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:8px}
+.river-hud>div{display:grid;gap:3px;padding:8px 9px;border:1px solid var(--line);border-radius:12px;background:var(--surface-soft);text-align:center}
+.river-hud small{color:var(--muted);font-size:8px;font-weight:900;letter-spacing:.1em}
+.river-hud b{color:var(--ink);font:900 14px var(--font-display)}
+.river-hud>div:nth-child(2) b{color:#d76b66;letter-spacing:.07em}
+.river-progress{height:7px;margin-bottom:9px;overflow:hidden;border-radius:30px;background:var(--surface-soft)}
+.river-progress span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#80c85d,#32b8a5);transition:width .2s ease}
+.river-canvas{max-height:min(57dvh,540px)}
+#river-feedback{color:var(--teal);font-weight:900}
+@media(max-width:420px){
+  .modal{width:calc(100% - 14px);max-height:min(92dvh,850px);padding:14px;border-radius:22px}
+  .modal-head{margin-bottom:10px}
+  .arcade-canvas{max-height:52dvh;border-radius:15px}
+  .pipe-board-wrap{padding:7px;border-radius:15px}
+  .pipe-cell{border-radius:9px}
+  .pipe-terminal{top:1px;left:1px;font-size:6px}
+  .game-result-icon{width:70px;height:70px;border-radius:22px;font-size:36px}
+}
+@media(prefers-reduced-motion:reduce){
+  .modal[open],.drop-art-gota,.pipe-cell.is-hint,.inline-spinner{animation-duration:.01ms!important;animation-iteration-count:1!important}
+}

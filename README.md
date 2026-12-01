@@ -7,7 +7,7 @@ Aplicación web progresiva educativa sobre el cuidado del agua y la sostenibilid
 - Onboarding de tres pantallas con carrusel y gesto de deslizamiento.
 - Pantalla principal con acceso a Aprender, Juegos, Evaluación y Progreso.
 - Módulo educativo con cuatro lecciones.
-- Tres juegos diferentes: clasificación de hábitos, orden del ciclo del agua y resolución de casos.
+- Tres minijuegos arcade: Gota al vaso (física y corte de cuerda), Plomería relámpago (puzle de tuberías) y Guardianes del río (navegación y recolección).
 - Los tres juegos están disponibles sin leer la lección.
 - Evaluación final de diez preguntas que se habilita después de completar los tres juegos.
 - IndexedDB para el progreso, los intentos y el historial.

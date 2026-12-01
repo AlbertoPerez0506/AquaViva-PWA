@@ -79,19 +79,24 @@ El tema oscuro se deriva con atributos `data-theme="dark"` en `:root`. Cualquier
 
 **Regla pedagógica esencial:** la lectura es recomendada, no obligatoria para los juegos. El examen sí requiere completar los tres juegos. No añadir bloqueos a los juegos por no haber marcado la lección como vista.
 
-## 5. Juegos actuales
+## 5. Juegos actuales — AquaViva Arcade
 
-1. **¿Cuida o desperdicia?** Selección múltiple y clasificación de hábitos diarios.
-2. **Arma el ciclo del agua.** Ordenamiento de evaporación, condensación, precipitación e infiltración/escorrentía.
-3. **Detective de fugas.** Resolución de escenarios y selección de acciones responsables.
+Los tres desafíos son mecánicas originales en Canvas 2D/DOM, no cuestionarios de selección ni actividades de ordenar listas. Todos se ejecutan dentro del único elemento nativo `<dialog id="game-modal">`.
 
-Cada juego debe:
-- Tener una mecánica distinta.
-- Explicar las respuestas y reforzar el concepto.
-- Guardar resultado, puntuación y fecha en IndexedDB.
-- Marcarse como completado tras terminar, independientemente de la puntuación.
-- Poder repetirse sin duplicar el desbloqueo.
+1. **Gota al vaso (física):** seis niveles de corte de cuerda, péndulo, gravedad, plataformas con rebote, interruptores, compuertas, ventiladores y obstáculos. El gesto de corte detecta el cruce de la cuerda entre el inicio y el final del movimiento táctil.
+2. **Plomería relámpago (puzle):** seis redes de tuberías de cinco por cinco. Cada pieza rota 90 grados; una búsqueda de conexiones verifica si el agua puede viajar desde IN hasta OUT. Se iluminan las piezas alcanzadas por el flujo. El mensaje “Comprobando…” y los errores/éxitos viven dentro del diálogo nativo, nunca en un toast externo que quede detrás de la capa superior.
+3. **Guardianes del río (arcade):** navegación de canoa con controles táctiles o teclado, 55 segundos, tres vidas, recolección de 12 residuos y obstáculos (aceite/rocas).
 
+Cada juego:
+- Está disponible sin leer el módulo educativo.
+- Guarda resultado, puntuación y fecha en IndexedDB.
+- Se considera completado al alcanzar su meta; se puede repetir.
+- Detiene sus bucles de animación y eventos de teclado al terminar o cerrar el diálogo.
+- Muestra los estados de carga, comprobación y guardado en el mismo contexto visible de la actividad.
+- Respeta los controles táctiles y el movimiento reducido cuando aplica.
+
+Los identificadores de finalización vigentes son `drop`, `pipes` y `river`. Las marcas heredadas `sort`, `cycle` y `detective` no desbloquean el examen nuevo.
+ 
 ## 6. Examen final
 
 - Diez reactivos aleatorios del banco de preguntas.

@@ -39,20 +39,20 @@ Puedes leer las secciones en cualquier orden. Al terminar, pulsa **Marcar lecci�
 
 ## 5. Los tres juegos
 
-### Juego 1: ¿Cuida o desperdicia?
+### Juego 1: Gota al vaso
 
-Lee cada situación y selecciona la acción que mejor ayuda a cuidar el agua. Después recibirás una explicación de la respuesta.
+Un minijuego de física inspirado en rompecabezas de gravedad. La gota cuelga de una cuerda: desliza el dedo o el cursor sobre ella para cortarla. La gota se mueve por gravedad, rebota en plataformas y puede recibir el impulso de corrientes de aire. Algunos niveles incluyen interruptores, compuertas y obstáculos. El objetivo es llevar la gota hasta el vaso en seis niveles.
 
-### Juego 2: Arma el ciclo del agua
+### Juego 2: Plomería relámpago
 
-Ordena las cuatro etapas utilizando las flechas de cada ficha. Cuando creas que el orden es correcto, pulsa **Comprobar orden**. Si no es correcto, podrás intentarlo otra vez.
+Un puzle de conexiones hidráulicas con seis redes. Toca las piezas para girar cada tubería 90 grados. Conecta la toma de agua (IN) con la salida de la ducha (OUT) y pulsa **Probar flujo**. El estado de comprobación se muestra dentro del mismo cuadro de juego; las conexiones alcanzadas por el agua se iluminan. Puedes pedir una pista si te atoras.
 
-### Juego 3: Detective de fugas
+### Juego 3: Guardianes del río
 
-Lee cada caso, analiza el problema y selecciona la mejor solución. La aplicación explicará por qué una opción ayuda a proteger el agua.
+Un minijuego arcade de navegación. Mueve la canoa con el dedo en el teléfono o con las flechas/WASD en computadora. Recoge 12 residuos (botellas, latas y bolsas) y evita las manchas de aceite y las rocas. Tienes tres vidas y 55 segundos para completar la misión.
 
-Los juegos pueden realizarse en cualquier orden y están disponibles aunque no hayas leído el módulo. Se considera completado un juego cuando terminas todas sus preguntas o etapas.
-
+Los tres juegos se pueden repetir libremente. Al terminar cada desafío se guarda su resultado en IndexedDB y queda registrado en el historial.
+ 
 ## 6. Evaluación final
 
 La evaluación se desbloquea después de completar los tres juegos. Contiene diez preguntas de opción múltiple, con retroalimentación al responder.
