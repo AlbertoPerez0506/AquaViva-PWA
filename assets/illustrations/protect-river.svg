@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-labelledby="title desc">
+  <title id="title">Protejamos los ríos</title><desc id="desc">Un río limpio entre colinas, árboles y una gota de agua.</desc>
+  <rect width="640" height="320" rx="28" fill="#e8f5ef"/>
+  <circle cx="500" cy="70" r="33" fill="#f2bd57"/>
+  <path d="M0 208 94 123l95 90 104-120 99 111 92-80 156 102v94H0Z" fill="#b6d79f"/>
+  <path d="M0 244c96-43 168-45 249-11 80 33 117 35 190 5 66-27 120-28 201-3v85H0Z" fill="#5d9f78"/>
+  <path d="M0 266c122-53 199-36 288-4 65 24 120 22 182-6 57-26 114-27 170-11v75H0Z" fill="#2fa9a1"/>
+  <path d="M230 320c23-37 39-60 77-77 55-25 98-17 136 4 31 18 63 17 91 0 31-18 72-18 106-6v85Z" fill="#b5e8dc"/>
+  <g fill="#287b61"><path d="M90 206c-34-26-20-64 9-74 8-39 59-38 68-4 30 4 44 42 14 73Z"/><path d="M420 208c-26-23-15-52 7-60 8-31 46-32 54-3 25 6 31 34 12 58Z"/></g>
+  <g fill="#8bbd6d"><circle cx="120" cy="145" r="31"/><circle cx="152" cy="156" r="27"/><circle cx="450" cy="158" r="25"/></g>
+  <path d="M323 70c-17 28-42 57-42 79a42 42 0 0 0 84 0c0-22-25-51-42-79Z" fill="#087f79"/>
+  <path d="M310 151c4 13 12 20 24 22" fill="none" stroke="#b9eee2" stroke-width="7" stroke-linecap="round"/>
+  <path d="M61 83h42m-21-21v42" stroke="#c8e86c" stroke-width="6" stroke-linecap="round"/><circle cx="575" cy="114" r="6" fill="#f28d78"/>
+</svg>

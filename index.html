@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es-MX" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5fbfa">
+  <meta name="description" content="AquaViva: aprende a cuidar el agua mediante lecciones, juegos y desafíos interactivos.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="AquaViva">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/aquaviva.svg">
+  <link rel="apple-touch-icon" href="/assets/icons/aquaviva-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <title>AquaViva — Cada gota cuenta</title>
+</head>
+<body>
+  <!-- Sprite local de iconos Lucide: no depende de una librería externa para funcionar offline. -->
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 22a8 8 0 0 0 8-8c0-4.4-8-13-8-13S4 9.6 4 14a8 8 0 0 0 8 8Z"/><path d="M8 15a4 4 0 0 0 4 4"/></symbol>
+    <symbol id="i-house" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1Z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></symbol>
+    <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M6 12h4m-2-2v4m7-1h.01M18 11h.01"/><path d="M7 6h10a5 5 0 0 1 4.8 6.4l-1.2 4a2 2 0 0 1-3.2 1l-2.1-1.7H8.7l-2.1 1.7a2 2 0 0 1-3.2-1l-1.2-4A5 5 0 0 1 7 6Z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-5 5"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.8 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.8-1l-1.7.7-1.4-2.4L7.1 15a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.8-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.8 1l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1-.1 2Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14m-7-7h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16ZM5 2l.6 1.4L7 4l-1.4.6L5 6l-.6-1.4L3 4l1.4-.6L5 2Z"/></symbol>
+    <symbol id="i-cloud-rain" viewBox="0 0 24 24"><path d="M20 16.2A4.8 4.8 0 0 0 19 6.7 7 7 0 0 0 5.4 8.4 4 4 0 0 0 6 16h14Z"/><path d="m8 19-1 2m6-2-1 2m6-2-1 2"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4c-8 0-14 3-14 10a6 6 0 0 0 6 6c7 0 10-8 8-16Z"/><path d="M4 21c3-5 7-8 12-11"/></symbol>
+    <symbol id="i-recycle" viewBox="0 0 24 24"><path d="m7 7 3-4 3 4M10 3l-2 4m9 1 4 1-1 5m1-5-4 1M7 15l-3 2 3 4m-3-4 4-1m5 2 2 4 5-1m-5 1 1-4"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 0 1-10 0V4Zm10 2h4v2a4 4 0 0 1-4 4M7 6H3v2a4 4 0 0 0 4 4"/></symbol>
+    <symbol id="i-droplets" viewBox="0 0 24 24"><path d="M7 19a4 4 0 0 0 4-4c0-2-4-7-4-7s-4 5-4 7a4 4 0 0 0 4 4Zm10 3a4 4 0 0 0 4-4c0-2-4-7-4-7s-4 5-4 7a4 4 0 0 0 4 4Z"/></symbol>
+  </svg>
+
+  <div class="splash" id="splash" aria-label="Cargando AquaViva">
+    <div class="splash-mark"><span class="splash-drop"></span><span class="splash-ring"></span></div>
+    <p class="splash-name">Aqua<span>Viva</span></p>
+    <span class="splash-caption">Pequeñas acciones, grandes cambios</span>
+    <div class="loader-line"><span></span></div>
+  </div>
+
+  <section class="onboarding is-hidden" id="onboarding" aria-label="Bienvenida a AquaViva">
+    <div class="onboarding-top"><span class="brand"><span class="brand-mark"><svg class="icon"><use href="#i-droplet"/></svg></span>AquaViva</span><button class="text-button" id="skip-onboarding">Saltar</button></div>
+    <div class="onboarding-stage" id="onboarding-stage">
+      <article class="onboard-slide is-active" data-slide="0">
+        <div class="onboard-art art-water"><span class="art-sun"></span><span class="art-wave wave-a"></span><span class="art-wave wave-b"></span><span class="art-drop"><svg class="icon"><use href="#i-droplet"/></svg></span><span class="art-spark spark-a">✦</span><span class="art-spark spark-b">✦</span></div>
+        <span class="eyebrow">BIENVENIDO A AQUAVIVA</span><h1>El agua es vida.<br><span>Aprende a cuidarla.</span></h1><p>Descubre cómo cada pequeña decisión puede proteger uno de los recursos más importantes del planeta.</p>
+      </article>
+      <article class="onboard-slide" data-slide="1">
+        <div class="onboard-art art-game"><div class="mini-game-card"><span class="mini-icon"><svg class="icon"><use href="#i-leaf"/></svg></span><b>¿Qué opción ahorra más?</b><span class="mini-answer good">Cerrar la llave <svg class="icon"><use href="#i-check"/></svg></span><span class="mini-answer">Dejarla correr</span></div><span class="art-bubble">+1</span></div>
+        <span class="eyebrow">APRENDE JUGANDO</span><h1>Explora, juega<br>y <span>ponlo en práctica.</span></h1><p>Avanza a tu ritmo. Los tres juegos están disponibles aunque decidas saltarte la lectura.</p>
+      </article>
+      <article class="onboard-slide" data-slide="2">
+        <div class="onboard-art art-planet"><div class="planet"><span></span></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="planet-chip chip-one"><svg class="icon"><use href="#i-recycle"/></svg></span><span class="planet-chip chip-two"><svg class="icon"><use href="#i-droplets"/></svg></span></div>
+        <span class="eyebrow">TU PROGRESO, A TU MANERA</span><h1>Conocimiento que<br><span>se convierte en acción.</span></h1><p>Completa los desafíos y demuestra lo que aprendiste en la evaluación final.</p>
+      </article>
+    </div>
+    <div class="onboarding-footer"><div class="onboard-dots" id="onboard-dots"><button class="is-active" aria-label="Diapositiva 1"></button><button aria-label="Diapositiva 2"></button><button aria-label="Diapositiva 3"></button></div><button class="button button-primary" id="next-onboarding">Comenzar <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+  </section>
+
+  <div class="app-shell is-hidden" id="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="AquaViva, inicio"><span class="brand-mark"><svg class="icon"><use href="#i-droplet"/></svg></span><span>Aqua<span class="brand-accent">Viva</span></span></a>
+      <div class="topbar-actions"><span class="streak-pill" title="Racha de aprendizaje"><span>✦</span><b id="streak-count">0</b><small>días</small></span><button class="icon-button" id="theme-toggle" aria-label="Cambiar tema" data-tooltip="Cambiar apariencia"><svg class="icon" id="theme-icon"><use href="#i-moon"/></svg></button></div>
+    </header>
+
+    <main class="main-content" id="main-content">
+      <section class="view is-active" id="view-home" data-view="home">
+        <div class="home-greeting"><div><p class="eyebrow">TU ESPACIO DE APRENDIZAJE</p><h1 id="hello-title">¡Hola, explorador!</h1><p class="subline">¿Listo para hacer que cada gota cuente?</p></div><span class="avatar-drop" aria-hidden="true"><svg class="icon"><use href="#i-droplet"/></svg></span></div>
+        <section class="hero-card pin-section">
+          <div class="hero-copy"><span class="hero-kicker"><span class="live-dot"></span> RETO DE HOY</span><span class="badge-3d hero-badge">AQUAVIVA · EXPLORA Y CUIDA</span><h2 class="scramble-title">El futuro también <span class="text-mask">fluye</span> contigo.</h2><p>Pequeños cambios en casa pueden cuidar miles de litros de agua.</p><button class="button button-dark" data-action="open-learn">Descubrir cómo <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+          <div class="hero-illustration" aria-hidden="true"><div class="hero-sun"></div><div class="hero-drop"><span></span></div><div class="hero-wave"></div><div class="hero-leaf leaf-a"></div><div class="hero-leaf leaf-b"></div></div>
+          <span class="hero-stamp">CADA<br>GOTA<br>CUENTA</span>
+        </section>
+
+        <div class="section-heading"><div><span class="eyebrow">EMPIEZA POR DONDE QUIERAS</span><h2>¿Qué te gustaría hacer?</h2></div><span class="section-note">TU RUTA</span></div>
+        <div class="quick-grid">
+          <button class="feature-card learn-card" data-action="open-learn"><span class="card-icon icon-book"><svg class="icon"><use href="#i-book"/></svg></span><span class="card-badge">MÓDULO 01</span><h3>Aprende sobre el agua</h3><p>Conoce el ciclo, su importancia y cómo cuidarla.</p><span class="card-cta">Ver lecciones <svg class="icon"><use href="#i-arrow"/></svg></span></button>
+          <button class="feature-card play-card" data-action="open-games"><span class="card-icon icon-game"><svg class="icon"><use href="#i-gamepad"/></svg></span><span class="card-badge">3 DESAFÍOS</span><h3>Aprende jugando</h3><p>Juega libremente y refuerza lo que sabes.</p><span class="card-cta">Explorar juegos <svg class="icon"><use href="#i-arrow"/></svg></span></button>
+          <button class="feature-card exam-card" data-action="open-exam"><span class="card-icon icon-trophy"><svg class="icon"><use href="#i-trophy"/></svg></span><span class="card-badge" id="exam-home-badge">BLOQUEADO</span><h3>Evaluación final</h3><p>Demuestra lo que aprendiste en el recorrido.</p><span class="card-cta" id="exam-home-cta">Completa los juegos <svg class="icon"><use href="#i-arrow"/></svg></span></button>
+          <button class="feature-card progress-card" data-action="open-progress"><span class="card-icon icon-chart"><svg class="icon"><use href="#i-chart"/></svg></span><span class="card-badge">TU AVANCE</span><h3>Mi progreso</h3><p>Consulta tus logros, juegos y resultados.</p><span class="card-cta">Ver progreso <svg class="icon"><use href="#i-arrow"/></svg></span></button>
+        </div>
+
+        <section class="progress-panel"><div class="progress-panel-top"><div><span class="eyebrow">PASO A PASO</span><h3>Tu camino verde</h3></div><strong id="progress-percent">0%</strong></div><div class="progress-track"><span id="progress-fill"></span></div><div class="progress-foot"><span id="progress-caption">Empieza con una lección o un juego.</span><span id="progress-count">0/4</span></div><div class="progress-chips"><span><i class="chip-dot lesson-dot"></i>Lección</span><span><i class="chip-dot game-dot"></i>Juegos</span><span><i class="chip-dot exam-dot"></i>Examen</span></div></section>
+
+        <section class="tip-strip"><span class="tip-icon"><svg class="icon"><use href="#i-sparkles"/></svg></span><div><b>Un dato que refresca</b><p>Una llave abierta puede desperdiciar más de 6 litros de agua por minuto.</p></div><button class="round-arrow" data-action="open-tip" aria-label="Ver consejo"><svg class="icon"><use href="#i-arrow"/></svg></button></section>
+        <div class="section-heading swipe-heading"><div><span class="eyebrow">IDEAS QUE SUMAN</span><h2>Pequeños cambios, gran impacto.</h2></div><span class="section-note">DESLIZA ↔</span></div>
+        <div class="swipe-row" aria-label="Consejos rápidos de sostenibilidad">
+          <article class="swipe-card"><span class="tip-card-icon">🚿</span><h3>En la ducha</h3><p>Reduce unos minutos y cierra el agua mientras te enjabonas.</p></article>
+          <article class="swipe-card"><span class="tip-card-icon">🥬</span><h3>En la cocina</h3><p>Lava frutas y verduras en un recipiente en lugar de dejar correr la llave.</p></article>
+          <article class="swipe-card"><span class="tip-card-icon">🌿</span><h3>En el jardín</h3><p>Riega temprano y aprovecha agua de lluvia para usos no potables.</p></article>
+          <article class="swipe-card"><span class="tip-card-icon">🧰</span><h3>En casa</h3><p>Revisa periódicamente llaves, sanitarios y tuberías para detectar fugas.</p></article>
+        </div>
+        <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>MENOS DESPERDICIO</span><i>✳</i><span>MÁS VIDA</span><i>✳</i><span>CUIDAR EL AGUA</span><i>✳</i><span>ES TAREA DE TODOS</span><i>✳</i><span>MENOS DESPERDICIO</span><i>✳</i><span>MÁS VIDA</span><i>✳</i></div></div>
+      </section>
+
+      <section class="view" id="view-learn" data-view="learn">
+        <div class="page-heading"><span class="eyebrow">MÓDULO 01 · EXPLORA</span><h1>El agua que <span>nos conecta.</span></h1><p>Conoce por qué el agua es esencial y qué podemos hacer para protegerla.</p></div>
+        <div class="lesson-progress-card"><div class="lesson-progress-icon"><svg class="icon"><use href="#i-droplet"/></svg></div><div class="lesson-progress-copy"><b>Tu aprendizaje</b><small id="lesson-status">Lección por explorar</small></div><span class="lesson-status-badge" id="lesson-badge">EN CURSO</span></div>
+        <div class="lesson-list" id="lesson-list">
+          <article class="lesson-card"><div class="lesson-number">01</div><div class="lesson-content"><span class="eyebrow">LO ESENCIAL</span><h2>El agua: origen de la vida</h2><p>El agua es un recurso natural indispensable para las personas, los animales, las plantas y el equilibrio de los ecosistemas.</p><ul><li>Regula la temperatura del planeta y de nuestro cuerpo.</li><li>Permite producir alimentos y mantener la higiene.</li><li>Los ríos, lagos, humedales y océanos sostienen una gran diversidad de vida.</li></ul><div class="lesson-callout"><svg class="icon"><use href="#i-sparkles"/></svg><span><b>¿Sabías que...?</b> Aunque el planeta parece estar cubierto de agua, solo una pequeña parte es agua dulce disponible para el consumo humano.</span></div></div></article>
+          <article class="lesson-card"><div class="lesson-number">02</div><div class="lesson-content"><span class="eyebrow">UN VIAJE CONSTANTE</span><h2>El ciclo del agua</h2><p>El agua circula continuamente entre la superficie terrestre y la atmósfera. Este proceso natural se conoce como ciclo hidrológico.</p><img class="lesson-illustration" src="/assets/illustrations/water-cycle.svg" alt="Ilustración del ciclo del agua">
+<div class="cycle-grid"><div><span class="cycle-symbol evap">☀</span><b>Evaporación</b><small>El calor transforma el agua líquida en vapor.</small></div><div><span class="cycle-symbol cloud">☁</span><b>Condensación</b><small>El vapor se enfría y forma gotas en las nubes.</small></div><div><span class="cycle-symbol rain">⌁</span><b>Precipitación</b><small>El agua cae como lluvia, nieve o granizo.</small></div><div><span class="cycle-symbol ground">↘</span><b>Infiltración</b><small>Parte del agua entra al suelo y recarga acuíferos.</small></div></div></div></article>
+          <article class="lesson-card"><div class="lesson-number">03</div><div class="lesson-content"><span class="eyebrow">EL DESAFÍO</span><h2>¿Qué amenaza al agua?</h2><p>La contaminación, el desperdicio y la extracción excesiva reducen la disponibilidad de agua limpia.</p><img class="lesson-illustration" src="/assets/illustrations/protect-river.svg" alt="Río limpio rodeado de naturaleza">
+<div class="threat-list"><div><span class="threat-icon pollution">!</span><span><b>Contaminación</b><small>Basura, aceites y sustancias químicas dañan ríos y lagos.</small></span></div><div><span class="threat-icon waste">⌁</span><span><b>Desperdicio</b><small>Fugas y hábitos descuidados consumen agua innecesariamente.</small></span></div><div><span class="threat-icon climate">☼</span><span><b>Cambio climático</b><small>Altera las lluvias y puede intensificar sequías.</small></span></div></div></div></article>
+          <article class="lesson-card"><div class="lesson-number">04</div><div class="lesson-content"><span class="eyebrow">ACCIONES REALES</span><h2>Pequeños hábitos, gran impacto</h2><p>El cuidado del agua empieza con decisiones cotidianas que pueden multiplicarse cuando las compartimos.</p><img class="lesson-illustration" src="/assets/illustrations/save-water.svg" alt="Hábitos cotidianos para ahorrar agua">
+<div class="habit-grid"><span>🚿 Duchas cortas</span><span>🪥 Cerrar la llave</span><span>🛠️ Reparar fugas</span><span>🪴 Reutilizar agua</span><span>🧺 Cargas completas</span><span>🌱 Plantas adecuadas</span></div></div></article>
+        </div>
+        <div class="lesson-end"><div><span class="eyebrow">¡BIEN HECHO!</span><h2>Ya tienes lo esencial.</h2><p>Ahora puedes practicar con los juegos. No necesitas terminar esta lectura para jugar.</p></div><button class="button button-primary" id="complete-lesson">Marcar lección como vista <svg class="icon"><use href="#i-check"/></svg></button></div>
+      </section>
+
+      <section class="view" id="view-games" data-view="games">
+        <div class="page-heading"><span class="eyebrow">MÓDULO 02 · PRACTICA</span><h1>Juega y <span>pon a prueba</span> tus ideas.</h1><p>Elige cualquier desafío. Puedes jugar en el orden que prefieras.</p></div>
+        <div class="game-summary-strip"><span class="game-summary-icon"><svg class="icon"><use href="#i-gamepad"/></svg></span><div><b id="games-completed-label">0 de 3 desafíos</b><small>Completa los tres para desbloquear el examen.</small></div><span class="game-summary-progress" id="games-progress-mini">0/3</span></div>
+        <div class="games-grid">
+          <article class="game-tile game-sort"><div class="game-tile-top"><span class="game-number">JUEGO 01</span><span class="game-complete-mark" id="mark-sort">○</span></div><div class="game-art art-sort"><span class="art-faucet">╭─</span><span class="art-mini-drop">●</span><span class="art-leaf">✦</span></div><h2>¿Cuida o desperdicia?</h2><p>Clasifica hábitos cotidianos y descubre cuáles protegen el agua.</p><div class="game-tile-meta"><span><svg class="icon"><use href="#i-clock"/></svg> 2–3 min</span><span>6 decisiones</span></div><button class="button button-light" data-game="sort">Jugar ahora <svg class="icon"><use href="#i-arrow"/></svg></button></article>
+          <article class="game-tile game-cycle"><div class="game-tile-top"><span class="game-number">JUEGO 02</span><span class="game-complete-mark" id="mark-cycle">○</span></div><div class="game-art art-cycle"><span class="cycle-orbit"></span><span class="cycle-drop">💧</span><span class="cycle-sun">☀</span><span class="cycle-cloud">☁</span></div><h2>Arma el ciclo del agua</h2><p>Ordena las etapas para reconstruir el viaje de una gota.</p><div class="game-tile-meta"><span><svg class="icon"><use href="#i-clock"/></svg> 2–4 min</span><span>4 etapas</span></div><button class="button button-light" data-game="cycle">Jugar ahora <svg class="icon"><use href="#i-arrow"/></svg></button></article>
+          <article class="game-tile game-detective"><div class="game-tile-top"><span class="game-number">JUEGO 03</span><span class="game-complete-mark" id="mark-detective">○</span></div><div class="game-art art-detective"><span class="detective-lens">⌕</span><span class="detective-drop">💧</span><span class="detective-spark">✦</span></div><h2>Detective de fugas</h2><p>Resuelve situaciones y elige la mejor solución para ahorrar agua.</p><div class="game-tile-meta"><span><svg class="icon"><use href="#i-clock"/></svg> 3 min</span><span>5 casos</span></div><button class="button button-light" data-game="detective">Jugar ahora <svg class="icon"><use href="#i-arrow"/></svg></button></article>
+        </div>
+        <section class="exam-unlock-panel" id="exam-unlock-panel"><div class="unlock-icon"><svg class="icon"><use href="#i-lock"/></svg></div><div><b>La evaluación te espera</b><p>Completa los tres juegos para abrir el examen final.</p><div class="unlock-dots" id="unlock-dots"><i></i><i></i><i></i></div></div><button class="button button-outline" id="go-exam" disabled>Ver examen</button></section>
+      </section>
+
+      <section class="view" id="view-progress" data-view="progress">
+        <div class="page-heading"><span class="eyebrow">TU RECORRIDO</span><h1>Cada paso <span>cuenta.</span></h1><p>Tu avance se guarda en este dispositivo.</p></div>
+        <section class="progress-hero"><div><span class="eyebrow">PROGRESO GENERAL</span><strong id="progress-big">0%</strong><p id="progress-description">Tu aventura apenas comienza.</p></div><div class="progress-ring" id="progress-ring"><span id="progress-ring-value">0%</span></div></section>
+        <div class="stats-grid"><div class="stat-card"><span class="stat-card-icon aqua"><svg class="icon"><use href="#i-book"/></svg></span><strong id="stat-lesson">0/1</strong><small>Lección vista</small></div><div class="stat-card"><span class="stat-card-icon lime"><svg class="icon"><use href="#i-gamepad"/></svg></span><strong id="stat-games">0/3</strong><small>Juegos completos</small></div><div class="stat-card"><span class="stat-card-icon coral"><svg class="icon"><use href="#i-trophy"/></svg></span><strong id="stat-exams">0</strong><small>Intentos de examen</small></div></div>
+        <section class="history-panel"><div class="section-heading"><div><span class="eyebrow">ACTIVIDAD</span><h2>Tu historial</h2></div><span class="history-count" id="history-count">0 registros</span></div><div id="history-list" class="history-list"><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line short"></div></div></section>
+        <section class="best-score-panel"><span class="best-score-icon"><svg class="icon"><use href="#i-trophy"/></svg></span><div><span class="eyebrow">TU MEJOR RESULTADO</span><strong id="best-score">—</strong><small>Calificación más alta</small></div></section>
+      </section>
+
+      <section class="view" id="view-settings" data-view="settings">
+        <div class="page-heading"><span class="eyebrow">PERSONALIZA TU ESPACIO</span><h1>Ajustes de <span>AquaViva.</span></h1><p>Adapta la experiencia a tu manera de aprender.</p></div>
+        <div class="settings-panel"><div class="settings-row"><span class="settings-icon"><svg class="icon"><use href="#i-sun"/></svg></span><div><b>Apariencia</b><small>Elige cómo se ve la aplicación.</small></div><select id="theme-select" class="select-control"><option value="light">Claro</option><option value="dark">Oscuro</option><option value="system">Sistema</option></select></div><div class="settings-row"><span class="settings-icon"><svg class="icon"><use href="#i-volume"/></svg></span><div><b>Sonidos</b><small>Pequeñas señales al interactuar.</small></div><button class="toggle-switch" id="sound-toggle" aria-pressed="true"><span></span></button></div><div class="settings-row"><span class="settings-icon"><svg class="icon"><use href="#i-droplet"/></svg></span><div><b>Consejo del día</b><small>Recibe una idea para ahorrar agua.</small></div><button class="button button-outline button-small" id="show-daily-tip">Ver consejo</button></div></div>
+        <section class="about-app"><div class="about-app-mark"><svg class="icon"><use href="#i-droplet"/></svg></div><div><h2>AquaViva</h2><p>Aprender para cuidar. Una gota a la vez.</p><small>Versión 1.0 · Aplicación web progresiva</small></div></section>
+        <div class="settings-actions"><button class="button button-danger" id="reset-progress">Restablecer mi progreso</button><a href="/docs/MANUAL-USUARIO.pdf" class="text-link" target="_blank" rel="noopener">Consultar manual de usuario (PDF) ↗</a></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button class="nav-item is-active" data-tab="home"><span><svg class="icon"><use href="#i-house"/></svg></span><small>Inicio</small></button>
+      <button class="nav-item" data-tab="learn"><span><svg class="icon"><use href="#i-book"/></svg></span><small>Aprender</small></button>
+      <button class="nav-item" data-tab="games"><span><svg class="icon"><use href="#i-gamepad"/></svg></span><small>Juegos</small><i class="nav-dot" id="nav-game-dot"></i></button>
+      <button class="nav-item" data-tab="progress"><span><svg class="icon"><use href="#i-chart"/></svg></span><small>Progreso</small></button>
+      <button class="nav-item nav-more" data-tab="settings"><span><svg class="icon"><use href="#i-settings"/></svg></span><small>Ajustes</small></button>
+    </nav>
+    <button class="fab" id="fab-tip" aria-label="Consejo rápido" data-tooltip="Consejo para ahorrar agua"><svg class="icon"><use href="#i-sparkles"/></svg></button>
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  </div>
+
+  <!-- Modal reusable para instrucciones, resultados y confirmaciones. -->
+  <dialog class="modal" id="game-modal"><div class="modal-head"><span class="eyebrow" id="modal-eyebrow">DESAFÍO</span><button class="icon-button modal-close" data-close-modal aria-label="Cerrar"><svg class="icon"><use href="#i-x"/></svg></button></div><div id="modal-content"></div></dialog>
+
+  <!-- Bottom sheet para el consejo del día. -->
+  <div class="sheet-backdrop" id="sheet-backdrop"></div>
+  <section class="bottom-sheet" id="tip-sheet" aria-hidden="true"><div class="sheet-handle"></div><div class="sheet-heading"><span class="tip-icon large"><svg class="icon"><use href="#i-sparkles"/></svg></span><div><span class="eyebrow">GOTA DE SABIDURÍA</span><h2>Un hábito que sí suma.</h2></div><button class="icon-button" id="close-sheet" aria-label="Cerrar consejo"><svg class="icon"><use href="#i-x"/></svg></button></div><p id="sheet-tip-text">Repara las fugas en cuanto las detectes. Una gota constante puede convertirse en muchos litros desperdiciados.</p><div class="sheet-tip-footer"><span class="badge badge-green">CONSEJO AQUAVIVA</span><button class="button button-primary" id="tip-understood">¡Lo pondré en práctica!</button></div></section>
+
+  <!-- Tooltip accesible para elementos con data-tooltip. -->
+  <div class="tooltip" id="tooltip" role="tooltip"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
