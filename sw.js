@@ -1,5 +1,5 @@
 /* AquaViva Service Worker · App shell cache with network fallback. */
-const CACHE_NAME = 'aquaviva-shell-v1.1.1';
+const CACHE_NAME = 'aquaviva-shell-v1.2.0';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -8,7 +8,7 @@ const APP_SHELL = [
   '/css/arcade.css',
   '/js/app.js',
   '/js/db.js',
-  '/js/games.js',
+  '/js/arcade.js',
   '/assets/icons/aquaviva.svg',
   '/assets/icons/aquaviva-192.png',
   '/assets/icons/aquaviva-512.png',

@@ -4,10 +4,14 @@ Aplicación web progresiva educativa sobre el cuidado del agua y la sostenibilid
 
 ## Incluye
 
+- Vista de juego a pantalla completa con soporte progresivo de Fullscreen API.
+- Arte vectorial local en Canvas/SVG, sin iconos emoji ni recursos remotos durante las partidas.
+- Precache de los recursos del arcade mediante Service Worker para jugar sin conexión después de la primera carga.
+
 - Onboarding de tres pantallas con carrusel y gesto de deslizamiento.
 - Pantalla principal con acceso a Aprender, Juegos, Evaluación y Progreso.
 - Módulo educativo con cuatro lecciones.
-- Tres minijuegos arcade: Gota al vaso (física y corte de cuerda), Plomería relámpago (puzle de tuberías) y Guardianes del río (navegación y recolección).
+- Tres minijuegos inmersivos: Gota al vaso (física y corriente de aire), Plomería relámpago (puzle de tuberías metálicas) y Guardianes del río (arcade de navegación).
 - Los tres juegos están disponibles sin leer la lección.
 - Evaluación final de diez preguntas que se habilita después de completar los tres juegos.
 - IndexedDB para el progreso, los intentos y el historial.

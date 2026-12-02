@@ -1,7 +1,7 @@
 # Manual de usuario — AquaViva
 
 **Tema:** Cuidado del agua y sostenibilidad  
-**Versión:** 1.0
+**Versión:** 1.2
 
 ## 1. ¿Qué es AquaViva?
 
@@ -41,15 +41,15 @@ Puedes leer las secciones en cualquier orden. Al terminar, pulsa **Marcar lecci�
 
 ### Juego 1: Gota al vaso
 
-Un minijuego de física inspirado en rompecabezas de gravedad. La gota cuelga de una cuerda: desliza el dedo o el cursor sobre ella para cortarla. La gota se mueve por gravedad, rebota en plataformas y puede recibir el impulso de corrientes de aire. Algunos niveles incluyen interruptores, compuertas y obstáculos. El objetivo es llevar la gota hasta el vaso en seis niveles.
+Un minijuego de física inspirado en rompecabezas de gravedad. La escena recrea un interior de cartón con una gota animada, cuerda, estrellas, plataformas y un vaso. Desliza sobre la cuerda para cortarla y utiliza la gravedad para dirigir la gota. Algunos niveles incorporan ventiladores con aspas giratorias y corriente visible, compuertas y obstáculos. Reúne estrellas y lleva la gota al vaso en cinco niveles.
 
 ### Juego 2: Plomería relámpago
 
-Un puzle de conexiones hidráulicas con seis redes. Toca las piezas para girar cada tubería 90 grados. Conecta la toma de agua (IN) con la salida de la ducha (OUT) y pulsa **Probar flujo**. El estado de comprobación se muestra dentro del mismo cuadro de juego; las conexiones alcanzadas por el agua se iluminan. Puedes pedir una pista si te atoras.
+Un tablero metálico de 5 × 5 con tuberías plateadas, conectores y abrazaderas doradas. Toca una tubería para girarla 90 grados. Conecta la toma IN con la salida OUT y pulsa **Probar flujo**. El agua recorre las conexiones válidas con un efecto animado e ilumina el trayecto. Incluye seis redes y un sistema de pistas.
 
 ### Juego 3: Guardianes del río
 
-Un minijuego arcade de navegación. Mueve la canoa con el dedo en el teléfono o con las flechas/WASD en computadora. Recoge 12 residuos (botellas, latas y bolsas) y evita las manchas de aceite y las rocas. Tienes tres vidas y 55 segundos para completar la misión.
+Un minijuego arcade de navegación. Mueve la canoa deslizando el dedo, con los controles laterales o con las flechas/WASD. Navega por un cauce animado, recoge 15 residuos y esquiva aceite, rocas y troncos. Puedes obtener un escudo temporal y encadenar combos. Tienes tres vidas y 82 segundos para completar la misión.
 
 Los tres juegos se pueden repetir libremente. Al terminar cada desafío se guarda su resultado en IndexedDB y queda registrado en el historial.
  

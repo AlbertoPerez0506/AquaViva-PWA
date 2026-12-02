@@ -1,5 +1,5 @@
 import { readAppState, writeAppState, addHistory, readHistory, clearProgress, getStorageStatus } from './db.js';
-import { createGamesController } from './games.js';
+import { createArcadeController } from './arcade.js';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -103,19 +103,19 @@ function renderGameTiles() {
       id: 'drop', number: 'JUEGO 01 · FÍSICA', title: 'Gota al vaso',
       description: 'Corta la cuerda, activa mecanismos y usa la gravedad para rescatar cada gota.',
       duration: '3–5 min', detail: '6 niveles',
-      art: '<span class="drop-art-rope"></span><span class="drop-art-gota">💧</span><span class="drop-art-cup">▱</span><span class="drop-art-spark">✦</span>'
+      art: '<svg viewBox="0 0 180 110" aria-hidden="true"><path d="M88 8v38" stroke="#785640" stroke-width="4" stroke-linecap="round"/><path d="M88 42c18 22 22 34 0 43-22-9-18-21 0-43Z" fill="#54c9d3" stroke="#0c7581" stroke-width="3"/><path d="M62 91h52l-6 13H68Z" fill="#d5f4ec" stroke="#3d8880" stroke-width="4"/><path d="M126 20h22m-11-11v22" stroke="#dcae50" stroke-width="3" stroke-linecap="round"/></svg>'
     },
     {
       id: 'pipes', number: 'JUEGO 02 · PUZLE', title: 'Plomería relámpago',
       description: 'Gira tuberías, conecta la toma y consigue que el agua llegue hasta la ducha.',
       duration: '4–6 min', detail: '6 redes',
-      art: '<span class="pipe-art-piece pipe-art-a"></span><span class="pipe-art-piece pipe-art-b"></span><span class="pipe-art-piece pipe-art-c"></span><span class="pipe-art-flow">≈</span>'
+      art: '<svg viewBox="0 0 180 110" aria-hidden="true"><path d="M20 22h50v66h90" fill="none" stroke="#e8eee2" stroke-width="17" stroke-linejoin="round"/><path d="M20 22h50v66h90" fill="none" stroke="#3b7974" stroke-width="7" stroke-linejoin="round"/><path d="M45 14v16m38 22v16m37 33v-16" stroke="#e8bd4e" stroke-width="8" stroke-linecap="round"/><circle cx="20" cy="22" r="11" fill="#d7aa4d" stroke="#6f5931" stroke-width="4"/><circle cx="160" cy="88" r="11" fill="#9ddf78" stroke="#416c4c" stroke-width="4"/></svg>'
     },
     {
       id: 'river', number: 'JUEGO 03 · ARCADE', title: 'Guardianes del río',
       description: 'Pilota tu canoa, recoge residuos y esquiva obstáculos para proteger el humedal.',
       duration: '1 min', detail: '12 residuos',
-      art: '<span class="river-art-wave wave-one"></span><span class="river-art-wave wave-two"></span><span class="river-art-boat">🛶</span><span class="river-art-trash">♻</span><span class="river-art-spark">✦</span>'
+      art: '<svg viewBox="0 0 180 110" aria-hidden="true"><path d="M5 24c30-17 50 18 80 0s50-12 90 5M5 75c30-16 50 16 80 0s50-12 90 6" fill="none" stroke="#59bdb2" stroke-width="5" stroke-linecap="round"/><path d="M90 20c-21 23-32 47-30 65 20 12 42 12 62 0 2-18-9-42-32-65Z" fill="#c68e58" stroke="#61442e" stroke-width="4"/><path d="M90 37v36m-20-19 40 15" stroke="#f5dc9b" stroke-width="4" stroke-linecap="round"/><path d="m144 16 9 4-3 18-13-1-4-16Z" fill="#8ed5bf" stroke="#276e68" stroke-width="3"/></svg>'
     }
   ];
   grid.innerHTML = games.map(game => `
@@ -191,7 +191,7 @@ async function registerActivity(type, title, result = {}) {
   await persist();
 }
 
-const gamesController = createGamesController({
+const gamesController = createArcadeController({
   toast,
   sounds: sound,
   onGameComplete: async (gameId, result) => {

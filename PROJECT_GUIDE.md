@@ -81,7 +81,7 @@ El tema oscuro se deriva con atributos `data-theme="dark"` en `:root`. Cualquier
 
 ## 5. Juegos actuales — AquaViva Arcade
 
-Los tres desafíos son mecánicas originales en Canvas 2D/DOM, no cuestionarios de selección ni actividades de ordenar listas. Todos se ejecutan dentro del único elemento nativo `<dialog id="game-modal">`.
+Los tres desafíos son mecánicas originales en Canvas 2D/SVG/DOM, no cuestionarios de selección ni actividades de ordenar listas. La vista solicita Fullscreen API cuando está disponible y utiliza un fallback `100dvh` con áreas seguras para Safari/iOS y navegadores sin Fullscreen API. Los tres desafíos se ejecutan en una vista inmersiva a pantalla completa creada por `js/arcade.js`; el diálogo nativo se conserva únicamente para la evaluación final.
 
 1. **Gota al vaso (física):** seis niveles de corte de cuerda, péndulo, gravedad, plataformas con rebote, interruptores, compuertas, ventiladores y obstáculos. El gesto de corte detecta el cruce de la cuerda entre el inicio y el final del movimiento táctil.
 2. **Plomería relámpago (puzle):** seis redes de tuberías de cinco por cinco. Cada pieza rota 90 grados; una búsqueda de conexiones verifica si el agua puede viajar desde IN hasta OUT. Se iluminan las piezas alcanzadas por el flujo. El mensaje “Comprobando…” y los errores/éxitos viven dentro del diálogo nativo, nunca en un toast externo que quede detrás de la capa superior.
@@ -92,7 +92,8 @@ Cada juego:
 - Guarda resultado, puntuación y fecha en IndexedDB.
 - Se considera completado al alcanzar su meta; se puede repetir.
 - Detiene sus bucles de animación y eventos de teclado al terminar o cerrar el diálogo.
-- Muestra los estados de carga, comprobación y guardado en el mismo contexto visible de la actividad.
+- Muestra los estados de carga, comprobación y guardado dentro de la vista inmersiva.
+- Utiliza gráficos vectoriales locales en Canvas/SVG; no necesita emojis, imágenes remotas ni bibliotecas de iconos externas para jugar.
 - Respeta los controles táctiles y el movimiento reducido cuando aplica.
 
 Los identificadores de finalización vigentes son `drop`, `pipes` y `river`. Las marcas heredadas `sort`, `cycle` y `detective` no desbloquean el examen nuevo.
@@ -177,11 +178,12 @@ AquaViva_PWA/
 ├── PROJECT_GUIDE.md
 ├── vercel.json
 ├── css/
-│   └── styles.css
+│   ├── styles.css
+│   └── arcade.css
 ├── js/
 │   ├── app.js
-│   ├── db.js
-│   └── games.js
+│   ├── arcade.js
+│   └── db.js
 ├── assets/
 │   ├── icons/
 │   └── illustrations/
