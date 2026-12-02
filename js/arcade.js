@@ -36,10 +36,10 @@ const EXAM_QUESTIONS = [
 
 const DROP_LEVELS = [
   { name: 'El primer rescate', subtitle: 'Una cuerda, una gota y un vaso.', anchor: { x: 294, y: 164 }, length: 182, angle: .56, angularVelocity: .05, cup: { x: 245, y: 742, w: 132 }, fan: null, stars: [{ x: 190, y: 500 }, { x: 300, y: 630 }, { x: 430, y: 472 }], platforms: [], hazards: [] },
-  { name: 'Corriente a favor', subtitle: 'Activa el ventilador para cambiar la trayectoria.', anchor: { x: 300, y: 154 }, length: 188, angle: .5, angularVelocity: .04, cup: { x: 370, y: 744, w: 132 }, fan: { x: 145, y: 555, dir: 1, radius: 235, active: false, strength: 760 }, stars: [{ x: 188, y: 500 }, { x: 330, y: 620 }, { x: 465, y: 472 }], platforms: [{ x: 205, y: 664, w: 175, h: 18, bounce: .4 }], hazards: [] },
-  { name: 'Rebote de precisión', subtitle: 'Aprovecha la plataforma sin perder la gota.', anchor: { x: 190, y: 155 }, length: 190, angle: .66, angularVelocity: -.03, cup: { x: 378, y: 744, w: 130 }, fan: { x: 480, y: 540, dir: -1, radius: 205, active: false, strength: 820 }, stars: [{ x: 185, y: 468 }, { x: 365, y: 590 }, { x: 462, y: 692 }], platforms: [{ x: 130, y: 625, w: 220, h: 18, bounce: .68 }], hazards: [{ x: 420, y: 455, r: 34 }] },
+  { name: 'Corriente a favor', subtitle: 'Activa el ventilador para cambiar la trayectoria.', anchor: { x: 300, y: 154 }, length: 188, angle: .5, angularVelocity: .04, cup: { x: 370, y: 744, w: 132 }, fan: { x: 140, y: 555, dir: 1, radius: 330, active: false, strength: 850 }, stars: [{ x: 188, y: 500 }, { x: 330, y: 620 }, { x: 465, y: 472 }], platforms: [{ x: 205, y: 664, w: 175, h: 18, bounce: .4 }], hazards: [] },
+  { name: 'Rebote de precisión', subtitle: 'Aprovecha la plataforma sin perder la gota.', anchor: { x: 190, y: 155 }, length: 190, angle: .66, angularVelocity: -.03, cup: { x: 378, y: 744, w: 130 }, fan: { x: 140, y: 540, dir: 1, radius: 320, active: false, strength: 900 }, stars: [{ x: 185, y: 468 }, { x: 365, y: 590 }, { x: 462, y: 692 }], platforms: [{ x: 130, y: 625, w: 220, h: 18, bounce: .68 }], hazards: [{ x: 420, y: 455, r: 34 }] },
   { name: 'Abre la compuerta', subtitle: 'El interruptor libera el camino hacia el vaso.', anchor: { x: 420, y: 152 }, length: 192, angle: -.58, angularVelocity: .02, cup: { x: 150, y: 744, w: 136 }, fan: { x: 472, y: 575, dir: -1, radius: 230, active: false, strength: 850 }, gate: { x: 292, y: 460, w: 22, h: 210, open: false }, switch: { x: 110, y: 675, active: false }, stars: [{ x: 438, y: 420 }, { x: 310, y: 565 }, { x: 205, y: 690 }], platforms: [{ x: 312, y: 664, w: 180, h: 18, bounce: .55 }], hazards: [] },
-  { name: 'La última gota', subtitle: 'Combina corriente, rebote y precisión.', anchor: { x: 300, y: 142 }, length: 198, angle: .63, angularVelocity: .035, cup: { x: 310, y: 745, w: 142 }, fan: { x: 120, y: 560, dir: 1, radius: 250, active: false, strength: 940 }, gate: { x: 420, y: 455, w: 22, h: 215, open: false }, switch: { x: 520, y: 665, active: false }, stars: [{ x: 180, y: 445 }, { x: 345, y: 590 }, { x: 450, y: 700 }], platforms: [{ x: 160, y: 655, w: 205, h: 18, bounce: .72 }], hazards: [{ x: 275, y: 480, r: 36 }, { x: 475, y: 350, r: 27 }] }
+  { name: 'La última gota', subtitle: 'Combina corriente, rebote y precisión.', anchor: { x: 300, y: 142 }, length: 198, angle: .63, angularVelocity: .035, cup: { x: 310, y: 745, w: 142 }, fan: { x: 490, y: 560, dir: -1, radius: 340, active: false, strength: 1000 }, gate: { x: 420, y: 455, w: 22, h: 215, open: false }, switch: { x: 520, y: 665, active: false }, stars: [{ x: 180, y: 445 }, { x: 345, y: 590 }, { x: 450, y: 700 }], platforms: [{ x: 160, y: 655, w: 205, h: 18, bounce: .72 }], hazards: [{ x: 275, y: 480, r: 36 }, { x: 475, y: 350, r: 27 }] }
 ];
 
 const PIPE_LEVELS = [
@@ -571,7 +571,7 @@ export function createArcadeController({ onGameComplete, sounds }) {
       stars,
       button: last ? 'Completar desafío' : 'Siguiente nivel',
       action: async () => {
-        if (last) await completeGame('drop', game.points, DROP_LEVELS.length * 500, 'Gota al vaso', stars);
+        if (last) await completeGame('drop', game.points, DROP_LEVELS.length * 450, 'Gota al vaso', stars);
         else { game.level++; renderDropLevel(); }
       },
       meta: `Intentos en el nivel: ${game.retries + 1}`,
