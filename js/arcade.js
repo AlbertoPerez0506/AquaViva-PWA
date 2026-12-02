@@ -254,8 +254,11 @@ export function createArcadeController({ onGameComplete, sounds }) {
   }
 
   async function completeGame(gameId, score, total, title, stars = 0) {
-    if (!current || current.finished) return;
+    if (!current || current.completed) return;
+    // endRiver() detiene la partida antes de mostrar el resultado; permite guardar
+    // esa victoria una sola vez al confirmar "Completar desafío".
     current.finished = true;
+    current.completed = true;
     sounds.complete();
     const points = Math.round(clamp(score / Math.max(1, total) * 100, 0, 100));
     resultPanel({
