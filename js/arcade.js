@@ -91,6 +91,7 @@ export function createArcadeController({ onGameComplete, sounds }) {
     document.body.classList.add('arcade-active');
     shell = document.createElement('section');
     shell.className = 'arcade-screen';
+    shell.dataset.theme = document.documentElement.dataset.theme || 'light';
     shell.id = 'arcade-screen';
     shell.setAttribute('role', 'application');
     shell.setAttribute('aria-label', title);
@@ -1451,9 +1452,30 @@ export function createArcadeController({ onGameComplete, sounds }) {
   }
 
   function openGame(gameId) {
-    if (gameId === 'drop') startDropGame();
-    else if (gameId === 'pipes') startPipeGame();
-    else if (gameId === 'river') startRiverGame();
+    try {
+      if (gameId === 'drop') startDropGame();
+      else if (gameId === 'pipes') startPipeGame();
+      else if (gameId === 'river') startRiverGame();
+      else throw new Error(`Identificador de juego no reconocido: ${gameId}`);
+    } catch (error) {
+      console.error('AquaViva Arcade: error al iniciar el juego.', { gameId, error });
+      if (shell?.isConnected) {
+        const target = $('#arcade-mount', shell);
+        if (target) target.innerHTML = `
+          <section class="arcade-error-state" role="alert">
+            <div class="arcade-error-mark">!</div>
+            <span class="arcade-sidebar-kicker">NO SE PUDO INICIAR EL DESAFÍO</span>
+            <h2>Estamos preparando la red.</h2>
+            <p>Ocurrió un problema al construir el tablero. Cierra este aviso e inténtalo de nuevo. El detalle técnico quedó registrado para diagnóstico.</p>
+            <button class="arcade-primary-button" type="button" id="arcade-error-retry">Reintentar juego</button>
+            <button class="arcade-secondary-button" type="button" id="arcade-error-exit">Volver a los juegos</button>
+          </section>`;
+        $('#arcade-error-retry', target)?.addEventListener('click', () => openGame(gameId));
+        $('#arcade-error-exit', target)?.addEventListener('click', closeGame);
+      } else {
+        closeGame();
+      }
+    }
   }
 
   return { openGame, startExam, close: closeGame };
