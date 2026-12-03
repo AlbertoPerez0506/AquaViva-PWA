@@ -75,3 +75,132 @@ body.arcade-active #app-shell,body.arcade-active #onboarding,body.arcade-active 
 :root[data-theme="dark"] .game-tile.game-drop{background:linear-gradient(145deg,#1f3d36,#294d42);border-color:#3c6957;color:#e4f6eb}:root[data-theme="dark"] .game-tile.game-pipes{background:linear-gradient(145deg,#1f3940,#294c50);border-color:#406a6c;color:#e0f2ee}:root[data-theme="dark"] .game-tile.game-river{background:linear-gradient(145deg,#33432e,#3d5736);border-color:#5c784d;color:#eef8e2}
 .game-tile .game-art svg{width:min(100%,190px);height:105px;overflow:visible;filter:drop-shadow(0 7px 4px rgba(20,69,55,.13))}.game-tile .game-art{isolation:isolate}
 .game-tile.game-drop .game-art:before,.game-tile.game-pipes .game-art:before,.game-tile.game-river .game-art:before{position:absolute;inset:10px 18%;border:1px solid rgba(34,105,90,.14);border-radius:45% 55% 42% 58%;background:rgba(255,255,255,.2);content:"";transform:rotate(-8deg)}
+
+
+/* AquaViva Arcade · mobile viewport fit (Android / iOS).
+   The playfield now shares the available height with the HUD and touch controls. */
+.arcade-screen {
+  min-height: 0;
+  height: 100vh;
+  height: 100dvh;
+}
+.arcade-layout { min-height: 0; }
+.arcade-main {
+  min-height: 0;
+  overflow: hidden;
+  padding: clamp(5px, 1.2dvh, 12px);
+}
+.arcade-mount {
+  min-height: 0;
+  height: 100%;
+  align-content: center;
+}
+.drop-game-layout,
+.river-game-layout {
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  justify-content: center;
+}
+.drop-scene-frame,
+.river-playfield {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: calc(100dvh - 258px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+}
+.drop-scene-frame { height: min(100%, calc(100dvh - 258px)); }
+.river-playfield { height: min(100%, calc(100dvh - 252px)); }
+.drop-scene,
+.river-scene {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.drop-control-row { flex: 0 0 auto; }
+.drop-fan-switch,
+.drop-gate-switch,
+.river-controls { flex: 0 0 auto; }
+.drop-fan-switch,
+.drop-gate-switch { min-height: 48px; }
+.arcade-icon-button { min-width: 40px; min-height: 40px; }
+.arcade-primary-button,
+.arcade-secondary-button,
+.drop-fan-switch,
+.drop-gate-switch,
+.river-steer,
+.pipe-cell { -webkit-tap-highlight-color: transparent; }
+.pipe-game-layout {
+  min-height: 0;
+  height: 100%;
+  justify-content: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.pipe-machine { flex: 0 1 auto; min-width: 0; }
+.pipe-board { width: min(100%, calc(100dvh - 360px)); margin-inline: auto; }
+.pipe-cell { min-width: 0; min-height: 0; }
+.arcade-result-backdrop { overscroll-behavior: contain; }
+.arcade-result-card { width: min(100%, 430px); }
+
+/* Compact phones: keep all primary controls visible without page scrolling. */
+@media (max-width: 599px) and (orientation: portrait) {
+  .arcade-header { flex: 0 0 auto; }
+  .arcade-main { padding: 5px 7px calc(5px + env(safe-area-inset-bottom, 0px)); }
+  .drop-game-layout { gap: clamp(5px, .9dvh, 9px); }
+  .drop-scene-frame {
+    height: min(100%, calc(100dvh - 260px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)));
+    max-height: calc(100dvh - 260px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    border-width: 5px;
+    border-radius: 17px;
+  }
+  .drop-hud { min-height: 34px; }
+  .drop-hud span { font-size: 7px; }
+  .drop-hud strong { font-size: 10px; }
+  .drop-control-row { min-height: 38px; gap: 7px; }
+  .drop-control-row p { font-size: 9px; }
+  .drop-restart { min-height: 38px; padding-inline: 9px; }
+  .drop-fan-switch,
+  .drop-gate-switch { width: min(100%, 390px); min-height: 46px; }
+  .river-game-layout { gap: 6px; }
+  .river-playfield {
+    height: min(100%, calc(100dvh - 252px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)));
+    max-height: calc(100dvh - 252px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    border-width: 4px;
+    border-radius: 16px;
+  }
+  .river-controls { min-height: 44px; }
+  .river-steer { width: 48px; height: 44px; }
+  .pipe-game-layout { gap: 7px; padding: 0 0 5px; }
+  .pipe-machine { padding: 6px; border-width: 4px; }
+  .pipe-board { width: min(100%, calc(100dvh - 355px)); gap: 2px; }
+  .pipe-cell { border-radius: 5px; }
+}
+@media (max-width: 370px) and (orientation: portrait) {
+  .arcade-header { gap: 5px; padding-inline: 6px; }
+  .arcade-icon-button { width: 34px; height: 34px; min-width: 34px; min-height: 34px; flex-basis: 34px; }
+  .arcade-level-chip { padding: 5px 6px; font-size: 7px; }
+  .drop-hud { gap: 5px; }
+  .drop-fan-switch { gap: 7px; padding-inline: 9px; }
+  .pipe-board { width: min(100%, calc(100dvh - 330px)); }
+}
+@media (max-height: 690px) and (orientation: landscape) {
+  .arcade-main { overflow: hidden; }
+  .drop-game-layout,
+  .river-game-layout { height: 100%; gap: 4px; }
+  .drop-scene-frame,
+  .river-playfield {
+    height: min(100%, calc(100dvh - 112px));
+    max-height: calc(100dvh - 112px);
+  }
+  .drop-hud { display: none; }
+  .drop-fan-switch,
+  .drop-gate-switch { min-height: 38px; }
+  .pipe-game-layout { overflow: hidden; }
+  .pipe-board { width: min(100%, 56dvh); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drop-fan-switch,
+  .drop-switch-knob,
+  .arcade-icon-button,
+  .river-steer { transition: none !important; }
+}
