@@ -1,5 +1,5 @@
 /* AquaViva Service Worker · App shell cache with network fallback. */
-const CACHE_NAME = 'aquaviva-shell-v1.3.3';
+const CACHE_NAME = 'aquaviva-shell-v1.3.4';
 const APP_SHELL = [
   '/',
   '/index.html',
