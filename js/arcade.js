@@ -482,6 +482,21 @@ export function createArcadeController({ onGameComplete, sounds }) {
     const gravity = 760;
     if (drop.attached) {
       drop.angularVelocity += -(gravity / config.length) * Math.sin(drop.angle) * dt;
+      // The fan also pushes the pendulum before the rope is cut. Previously the
+      // attached-state early return meant the switch changed visually but had no
+      // physical effect until after cutting the rope.
+      if (config.fan?.active) {
+        const fan = config.fan;
+        const dx = drop.x - fan.x, dy = drop.y - fan.y;
+        const dist = Math.hypot(dx, dy);
+        const inAirStream = dx * fan.dir > -30 && dist < fan.radius
+          && dy > -fan.radius * .65 && dy < fan.radius * .8;
+        if (inAirStream) {
+          const falloff = clamp(1 - dist / fan.radius, .12, 1);
+          drop.angularVelocity += Math.cos(drop.angle) * fan.dir
+            * fan.strength * falloff / config.length * dt * .72;
+        }
+      }
       drop.angularVelocity *= .999;
       drop.angle += drop.angularVelocity * dt;
       drop.x = config.anchor.x + Math.sin(drop.angle) * config.length;
