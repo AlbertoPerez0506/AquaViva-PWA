@@ -204,3 +204,150 @@ body.arcade-active #app-shell,body.arcade-active #onboarding,body.arcade-active 
   .arcade-icon-button,
   .river-steer { transition: none !important; }
 }
+
+
+/* AquaViva 1.3.3 · Pipe game visibility and reliable mobile sizing.
+   The arcade main region must scroll; a fixed-height 100% mount clipped the
+   pipe board and its controls on short mobile viewports. */
+.arcade-main {
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+.arcade-mount {
+  height: auto;
+  min-height: 100%;
+  align-content: start;
+  justify-items: center;
+}
+.pipe-game-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(7px, 1.2dvh, 12px);
+  width: min(100%, 760px);
+  height: auto;
+  min-height: 100%;
+  flex: 0 0 auto;
+  overflow: visible;
+  padding: 4px 0 max(12px, env(safe-area-inset-bottom, 0px));
+}
+.pipe-hud,
+.pipe-instruction,
+.pipe-machine,
+.pipe-actions,
+.pipe-status {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+.pipe-machine {
+  width: 100%;
+  max-width: 100%;
+  min-height: 0;
+}
+.pipe-board-wrap {
+  width: 100%;
+  min-width: 0;
+}
+.pipe-board {
+  width: min(100%, max(200px, 42dvh), 420px);
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  margin-inline: auto;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: clamp(2px, .6vw, 5px);
+}
+.pipe-cell,
+.pipe-empty-cell {
+  width: 100%;
+  aspect-ratio: 1;
+  min-width: 0;
+  min-height: 0;
+}
+.pipe-cell {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.pipe-actions {
+  width: 100%;
+  gap: 10px;
+}
+.pipe-actions button {
+  min-height: 46px;
+  min-width: 0;
+}
+.pipe-status {
+  width: 100%;
+  margin-bottom: 2px;
+}
+@media (max-width: 599px) and (orientation: portrait) {
+  .arcade-main { padding: 5px 7px; }
+  .arcade-mount { min-height: 100%; }
+  .pipe-game-layout {
+    width: 100%;
+    min-height: 100%;
+    gap: 8px;
+    padding-top: 2px;
+  }
+  .pipe-hud { gap: 7px; padding-inline: 2px; }
+  .pipe-hud span { font-size: 7px; letter-spacing: .1em; }
+  .pipe-hud strong { font-size: 11px; }
+  .pipe-instruction { padding: 8px 10px; }
+  .pipe-instruction p { font-size: 10px; }
+  .pipe-machine {
+    padding: 6px;
+    border-width: 4px;
+    border-radius: 15px;
+  }
+  .pipe-machine-rail { padding: 1px 2px 6px; }
+  .pipe-rail-label { font-size: 7px; letter-spacing: .1em; }
+  .pipe-board-wrap { padding: 3px; }
+  .pipe-board { width: min(100%, max(200px, 42dvh), 420px); }
+  .pipe-machine-footer { padding-top: 6px; font-size: 7px; }
+  .pipe-actions { gap: 8px; }
+  .pipe-actions button { min-height: 46px; padding-inline: 9px; font-size: 11px; }
+  .pipe-status { min-height: 34px; padding: 7px 9px; font-size: 9px; }
+}
+@media (max-height: 650px) and (orientation: portrait) {
+  .pipe-board { width: min(100%, max(190px, 38dvh), 360px); }
+  .pipe-game-layout { gap: 6px; }
+  .pipe-instruction { padding-block: 6px; }
+  .pipe-machine-rail { padding-bottom: 4px; }
+  .pipe-machine-footer { padding-top: 4px; }
+}
+@media (orientation: landscape) and (max-height: 690px) {
+  .arcade-main { overflow-x: hidden; overflow-y: auto; }
+  .arcade-mount { height: auto; min-height: 100%; }
+  .pipe-game-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(150px, .55fr);
+    align-content: center;
+    align-items: center;
+    justify-items: stretch;
+    gap: 6px;
+    width: 100%;
+    min-height: 100%;
+    height: auto;
+    overflow: visible;
+    padding: 0 0 8px;
+  }
+  .pipe-hud,
+  .pipe-instruction,
+  .pipe-machine { grid-column: 1; }
+  .pipe-actions,
+  .pipe-status { grid-column: 2; }
+  .pipe-machine { max-width: none; }
+  .pipe-board { width: min(100%, max(180px, 48dvh), 330px); }
+  .pipe-actions { flex-direction: column; }
+  .pipe-actions button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pipe-cell,
+  .pipe-cell svg { transition: none !important; }
+}
