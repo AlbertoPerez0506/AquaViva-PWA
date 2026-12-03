@@ -351,3 +351,91 @@ body.arcade-active #app-shell,body.arcade-active #onboarding,body.arcade-active 
   .pipe-cell,
   .pipe-cell svg { transition: none !important; }
 }
+
+
+/* AquaViva 1.3.4 — layout definitivo del tablero Plomería relámpago.
+   Evita alturas heredadas/porcentuales en cadena y permite scroll real en móviles. */
+.arcade-screen { min-width: 0; min-height: 0; }
+.arcade-layout { flex: 1 1 auto; min-width: 0; min-height: 0; }
+.arcade-main {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+.arcade-mount {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  height: auto;
+}
+.pipe-game-layout {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center;
+  justify-content: flex-start !important;
+  width: min(100%, 760px);
+  min-width: 0;
+  min-height: 0 !important;
+  height: auto !important;
+  margin-inline: auto;
+  overflow: visible !important;
+  padding: 4px 0 max(14px, env(safe-area-inset-bottom, 0px));
+}
+.pipe-hud,
+.pipe-instruction,
+.pipe-machine,
+.pipe-actions,
+.pipe-status { width: 100%; min-width: 0; flex: 0 0 auto; }
+.pipe-machine { box-sizing: border-box; }
+.pipe-board-wrap { width: 100%; min-width: 0; }
+.pipe-board {
+  width: min(100%, max(170px, min(42dvh, 420px)));
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+}
+.pipe-cell,
+.pipe-empty-cell {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+}
+.pipe-cell { padding: 0; }
+.pipe-cell svg { width: 100%; height: 100%; }
+.pipe-actions { display: flex; flex-wrap: wrap; }
+.pipe-actions button { flex: 1 1 130px; min-width: 0; }
+.pipe-status { overflow-wrap: anywhere; }
+@media (max-width: 599px) {
+  .arcade-main { padding: 5px 7px; }
+  .pipe-game-layout { gap: 8px; }
+  .pipe-machine { padding: 6px; border-width: 4px; border-radius: 15px; }
+  .pipe-board { width: min(100%, max(170px, min(42dvh, 420px))); gap: 2px; }
+  .pipe-cell, .pipe-empty-cell { border-radius: 5px; }
+}
+@media (orientation: landscape) and (max-height: 690px) {
+  .arcade-main { overflow-x: hidden; overflow-y: auto; }
+  .pipe-game-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center;
+    justify-content: flex-start !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding-bottom: max(14px, env(safe-area-inset-bottom, 0px));
+  }
+  .pipe-board { width: min(100%, max(160px, min(42dvh, 300px))); }
+  .pipe-actions { flex-direction: row; }
+}
