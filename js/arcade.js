@@ -487,12 +487,13 @@ export function createArcadeController({ onGameComplete, sounds }) {
       // physical effect until after cutting the rope.
       if (config.fan?.active) {
         const fan = config.fan;
-        const dx = drop.x - fan.x, dy = drop.y - fan.y;
-        const dist = Math.hypot(dx, dy);
-        const inAirStream = dx * fan.dir > -30 && dist < fan.radius
-          && dy > -fan.radius * .65 && dy < fan.radius * .8;
+        const dx = drop.x - fan.x;
+        const dist = Math.hypot(dx, drop.y - fan.y);
+        // The pendulum can sit above the fan's visible cone. Use a wider
+        // influence radius while attached so airflow is perceptible before cutting.
+        const inAirStream = dx * fan.dir > -30 && dist < fan.radius * 1.15;
         if (inAirStream) {
-          const falloff = clamp(1 - dist / fan.radius, .12, 1);
+          const falloff = clamp(1 - dist / (fan.radius * 1.15), .12, 1);
           drop.angularVelocity += Math.cos(drop.angle) * fan.dir
             * fan.strength * falloff / config.length * dt * .72;
         }
