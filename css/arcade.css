@@ -439,3 +439,133 @@ body.arcade-active #app-shell,body.arcade-active #onboarding,body.arcade-active 
   .pipe-board { width: min(100%, max(160px, min(42dvh, 300px))); }
   .pipe-actions { flex-direction: row; }
 }
+
+
+/* AquaViva 1.3.5 · arcade: tema sincronizado con la preferencia global. */
+:root[data-theme="light"] .arcade-screen,
+.arcade-screen[data-theme="light"] {
+  --arcade-line: rgba(37, 89, 65, .18);
+  --arcade-text: #203b32;
+  background: radial-gradient(ellipse at 50% -15%, #ffffff 0%, #f1f7f3 52%, #e6f0e9 100%);
+  color: var(--arcade-text);
+}
+:root[data-theme="dark"] .arcade-screen,
+.arcade-screen[data-theme="dark"] {
+  --arcade-line: rgba(207,243,230,.16);
+  --arcade-text: #effbf5;
+  background: radial-gradient(ellipse at 50% -20%, #1c5150, #112f32 48%, #0b2024);
+  color: var(--arcade-text);
+}
+:root[data-theme="light"] .arcade-header,
+.arcade-screen[data-theme="light"] .arcade-header {
+  background: rgba(255,255,255,.88);
+  border-bottom-color: rgba(37,89,65,.16);
+}
+:root[data-theme="light"] .arcade-brand strong,
+.arcade-screen[data-theme="light"] .arcade-brand strong { color: #203b32; }
+:root[data-theme="light"] .arcade-brand-kicker,
+.arcade-screen[data-theme="light"] .arcade-brand-kicker,
+:root[data-theme="light"] .arcade-sidebar-kicker,
+.arcade-screen[data-theme="light"] .arcade-sidebar-kicker { color: #39765d; }
+:root[data-theme="light"] .arcade-level-chip,
+.arcade-screen[data-theme="light"] .arcade-level-chip {
+  color: #245941; background: #e4f1e9; border-color: #b8d6c3;
+}
+:root[data-theme="light"] .arcade-icon-button,
+.arcade-screen[data-theme="light"] .arcade-icon-button {
+  color: #245941; background: #edf5ef; border-color: #c8dacf;
+}
+:root[data-theme="light"] .arcade-sidebar,
+.arcade-screen[data-theme="light"] .arcade-sidebar {
+  background: linear-gradient(150deg,#f7fbf8,#eaf3ed);
+  border-color: #cbded1;
+}
+:root[data-theme="light"] .arcade-sidebar h2,
+.arcade-screen[data-theme="light"] .arcade-sidebar h2 { color: #203b32; }
+:root[data-theme="light"] .arcade-sidebar p,
+.arcade-screen[data-theme="light"] .arcade-sidebar p,
+:root[data-theme="light"] .arcade-sidebar-tip span,
+.arcade-screen[data-theme="light"] .arcade-sidebar-tip span { color: #526b5e; }
+:root[data-theme="light"] .arcade-live-status,
+.arcade-screen[data-theme="light"] .arcade-live-status { color: #526b5e; }
+:root[data-theme="light"] .arcade-pause-card,
+:root[data-theme="light"] .arcade-result-card,
+.arcade-screen[data-theme="light"] .arcade-pause-card,
+.arcade-screen[data-theme="light"] .arcade-result-card {
+  color: #203b32;
+  background: linear-gradient(155deg,#ffffff,#edf5ef 75%);
+  border-color: #c9ddd0;
+}
+:root[data-theme="light"] .arcade-pause-card h2,
+:root[data-theme="light"] .arcade-result-card h2,
+.arcade-screen[data-theme="light"] .arcade-pause-card h2,
+.arcade-screen[data-theme="light"] .arcade-result-card h2 { color: #203b32; }
+:root[data-theme="light"] .arcade-pause-card p,
+:root[data-theme="light"] .arcade-result-card p,
+.arcade-screen[data-theme="light"] .arcade-pause-card p,
+.arcade-screen[data-theme="light"] .arcade-result-card p { color: #526b5e; }
+:root[data-theme="light"] .arcade-secondary-button,
+.arcade-screen[data-theme="light"] .arcade-secondary-button {
+  color: #245941; background: #edf5ef; border-color: #c8dacf;
+}
+:root[data-theme="light"] .pipe-hud span,
+.arcade-screen[data-theme="light"] .pipe-hud span { color: #537866; }
+:root[data-theme="light"] .pipe-hud strong,
+.arcade-screen[data-theme="light"] .pipe-hud strong { color: #203b32; }
+:root[data-theme="light"] .pipe-instruction,
+.arcade-screen[data-theme="light"] .pipe-instruction {
+  background: #eaf4ed; border-color: #c5ddce;
+}
+:root[data-theme="light"] .pipe-instruction p,
+.arcade-screen[data-theme="light"] .pipe-instruction p { color: #365c49; }
+:root[data-theme="light"] .pipe-machine,
+.arcade-screen[data-theme="light"] .pipe-machine {
+  background: linear-gradient(145deg,#f1f5ee,#cbd8cd 20%,#e3eae0 65%,#b8c9bd);
+  border-color: #829b8b;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.7),0 12px 28px rgba(35,75,53,.16);
+}
+:root[data-theme="light"] .pipe-board-wrap,
+.arcade-screen[data-theme="light"] .pipe-board-wrap {
+  background: #dcebe0; border-color: #8ca995;
+}
+:root[data-theme="light"] .pipe-cell,
+.arcade-screen[data-theme="light"] .pipe-cell {
+  background: linear-gradient(145deg,#f9fcf8,#e3eee6 70%,#d4e4d9);
+  border-color: rgba(42,91,65,.2);
+  box-shadow: inset 0 1px 4px rgba(255,255,255,.9),inset 0 -4px 7px rgba(37,89,65,.08);
+}
+:root[data-theme="light"] .pipe-empty-cell,
+.arcade-screen[data-theme="light"] .pipe-empty-cell {
+  background: rgba(37,89,65,.06); border-color: rgba(37,89,65,.16);
+}
+:root[data-theme="light"] .pipe-cell.is-wet,
+.arcade-screen[data-theme="light"] .pipe-cell.is-wet {
+  background: linear-gradient(145deg,#d7f2ef,#b9e4df);
+  border-color: #55bdb2;
+}
+:root[data-theme="light"] .pipe-status,
+.arcade-screen[data-theme="light"] .pipe-status {
+  color: #365c49; background: #f3f8f4; border-color: #d0e1d5;
+}
+:root[data-theme="light"] .pipe-machine-footer,
+.arcade-screen[data-theme="light"] .pipe-machine-footer,
+:root[data-theme="light"] .pipe-rail-label,
+.arcade-screen[data-theme="light"] .pipe-rail-label { color: #365c49; }
+:root[data-theme="light"] .pipe-rail-light,
+.arcade-screen[data-theme="light"] .pipe-rail-light { border-color: #557b62; }
+.arcade-error-state {
+  display: grid; justify-items: center; gap: 12px;
+  width: min(100%, 440px); margin: 36px auto; padding: 28px;
+  border: 1px solid var(--arcade-line); border-radius: 22px;
+  background: rgba(127,160,140,.12); text-align: center;
+}
+.arcade-error-state h2 { margin: 0; color: var(--arcade-text); }
+.arcade-error-state p { margin: 0 0 8px; max-width: 340px; line-height: 1.55; }
+.arcade-error-mark {
+  display: grid; place-items: center; width: 48px; height: 48px;
+  border-radius: 15px; background: rgba(196,151,73,.18); color: #a7792f;
+  font-size: 25px; font-weight: 900;
+}
+@media (prefers-reduced-motion: reduce) {
+  .arcade-screen, .arcade-screen * { scroll-behavior: auto !important; }
+}
