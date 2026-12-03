@@ -59,6 +59,7 @@ export function createArcadeController({ onGameComplete, sounds }) {
   let keyboardHandler = null;
   let keyupHandler = null;
   let resizeHandler = null;
+  let themeObserver = null;
   let isPaused = false;
 
   function cancelLoop() {
@@ -127,6 +128,11 @@ export function createArcadeController({ onGameComplete, sounds }) {
         </div>
       </div>`;
     document.body.append(shell);
+
+    themeObserver = new MutationObserver(() => {
+      if (shell?.isConnected) shell.dataset.theme = document.documentElement.dataset.theme || 'light';
+    });
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
     $('.arcade-exit', shell).addEventListener('click', closeGame);
     $('#arcade-fullscreen', shell).addEventListener('click', toggleFullscreen);
@@ -206,6 +212,8 @@ export function createArcadeController({ onGameComplete, sounds }) {
     current = null;
     isPaused = false;
     document.removeEventListener('fullscreenchange', syncFullscreenButton);
+    themeObserver?.disconnect();
+    themeObserver = null;
     if (document.fullscreenElement && document.exitFullscreen) {
       try { document.exitFullscreen().catch?.(() => {}); } catch { /* no-op */ }
     }
@@ -860,8 +868,12 @@ export function createArcadeController({ onGameComplete, sounds }) {
   }
 
   function countMinRotations(game) {
-    return game.level.path.reduce((count, [r,c]) => {
-      const cell = game.grid.cells[r * 5 + c];
+    const path = game.levelData?.path;
+    if (!Array.isArray(path)) return 0;
+    const size = game.grid?.size || 5;
+    return path.reduce((count, [r,c]) => {
+      const cell = game.grid.cells[r * size + c];
+      if (!cell) return count;
       const start = cell.initialRotation ?? cell.rotation;
       const valid = [0,1,2,3].filter(turns => {
         const ports = cell.ports.map(port => rotateDir(port, start + turns)).sort().join('');
