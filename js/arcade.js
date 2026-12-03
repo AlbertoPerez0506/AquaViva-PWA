@@ -188,8 +188,15 @@ export function createArcadeController({ onGameComplete, sounds }) {
   }
 
   function mount(markup) {
+    if (!shell?.isConnected) {
+      throw new Error('AquaViva Arcade: no existe un shell activo para montar el juego.');
+    }
     const node = $('#arcade-mount', shell);
-    node.innerHTML = markup;
+    if (!node) {
+      throw new Error('AquaViva Arcade: no se encontró el contenedor #arcade-mount.');
+    }
+    node.replaceChildren();
+    node.insertAdjacentHTML('afterbegin', markup);
     return node;
   }
 
@@ -913,7 +920,11 @@ export function createArcadeController({ onGameComplete, sounds }) {
 
   function renderPipeLevel() {
     stopFrame();
-    const game = current, level = PIPE_LEVELS[game.level];
+    const game = current, level = PIPE_LEVELS[game?.level];
+    if (!shell?.isConnected || !game || !level) {
+      console.error('AquaViva: no se pudo renderizar el nivel de tuberías.', { game, level });
+      return;
+    }
     game.levelData = level;
     game.grid = buildPipeGrid(level.path);
     game.moves = 0;
@@ -949,8 +960,14 @@ export function createArcadeController({ onGameComplete, sounds }) {
   }
 
   function drawPipeBoard(game) {
-    const board = $('#pipe-board', shell);
-    if (!board) return;
+    const board = shell?.isConnected ? $('#pipe-board', shell) : null;
+    if (!board || !game?.grid || !Array.isArray(game.grid.cells) || game.grid.cells.length !== 25) {
+      console.error('AquaViva: contenedor o datos del tablero de tuberías no disponibles.', {
+        boardFound: Boolean(board),
+        cells: game?.grid?.cells?.length ?? null,
+      });
+      return;
+    }
     const start = game.grid.start[0] * 5 + game.grid.start[1];
     const goal = game.grid.goal[0] * 5 + game.grid.goal[1];
     board.innerHTML = game.grid.cells.map((cell, index) => {
@@ -964,18 +981,20 @@ export function createArcadeController({ onGameComplete, sounds }) {
         <span class="pipe-tile-screw screw-one"></span><span class="pipe-tile-screw screw-two"></span>
       </button>`;
     }).join('');
-    board.querySelectorAll('[data-pipe-cell]').forEach(button => {
-      button.addEventListener('click', () => {
-        if (game.checking || game.finished) return;
-        const index = Number(button.dataset.pipeCell), cell = game.grid.cells[index];
-        cell.rotation = (cell.rotation + 1) % 4;
-        game.moves++;
-        game.wet = []; game.hintCell = -1;
-        $('#pipe-moves', shell).textContent = String(game.moves);
-        drawPipeBoard(game);
-        sounds.play(470, .045, 'triangle');
-      });
-    });
+    board.onclick = event => {
+      const button = event.target.closest('[data-pipe-cell]');
+      if (!button || !board.contains(button) || game.checking || game.finished) return;
+      const index = Number(button.dataset.pipeCell), cell = game.grid.cells[index];
+      if (!Number.isInteger(index) || !cell) return;
+      cell.rotation = (cell.rotation + 1) % 4;
+      game.moves++;
+      game.wet = [];
+      game.hintCell = -1;
+      const moves = $('#pipe-moves', shell);
+      if (moves) moves.textContent = String(game.moves);
+      drawPipeBoard(game);
+      sounds.play(470, .045, 'triangle');
+    };
   }
 
   function showPipeHint() {
